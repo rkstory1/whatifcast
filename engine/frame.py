@@ -1,5 +1,5 @@
 """Draws one frame: sky, plate, characters, props, foreground, particles, overlays, grade."""
-import math, os, random
+import math, os, random, zlib
 from functools import lru_cache
 import numpy as np
 import cv2
@@ -8,8 +8,7 @@ import cam as C
 import puppet as P
 import items as I
 from draw import col, mix, fill, stroke, lin, rad, path, smooth, rrect, oval, shape, text, font
-from show import HEROES, HEIGHT, SPEAKER
-import cards
+import cards, scene, acting
 
 W, H = 1920, 1080
 
@@ -34,7 +33,7 @@ class Renderer:
         self.env = show.tl['env']
         self.speaking = []
         for b in show.tl['beats']:
-            if b['who'] in SPEAKER:
+            if b['who'] in show.speakers:
                 self.speaking.append((b['s'] - .05, b['e'] + .05, b['who']))
         x = np.linspace(-1, 1, W, dtype=np.float32)[None, :]
         y = np.linspace(-1, 1, H, dtype=np.float32)[:, None]
@@ -52,6 +51,20 @@ class Renderer:
         a = cv2.cvtColor(a, cv2.COLOR_BGRA2RGBA)
         return skia.Image.fromarray(a, skia.kRGBA_8888_ColorType, skia.kUnpremul_AlphaType)
 
+    @lru_cache(maxsize=16)
+    def surround(self, name, light):
+        """What a character standing in this plate is lit by: a tiny colour map, a blurred copy, and in or out."""
+        a = cv2.imread(os.path.join(self.dir, name), cv2.IMREAD_UNCHANGED)
+        indoor = float(a[:6, :, 3].mean()) > 250
+        rgb = cv2.cvtColor(a[..., :3], cv2.COLOR_BGR2RGB).astype(np.float32)
+        al = a[..., 3:].astype(np.float32) / 255
+        sky = np.array(tuple(int(SKY[light][1][i:i + 2], 16) for i in (1, 3, 5)), np.float32)
+        full = cv2.resize((rgb * al + sky * (1 - al)).astype(np.uint8), (W // 8, H // 8), interpolation=cv2.INTER_AREA)
+        small = cv2.resize(full, (24, 14), interpolation=cv2.INTER_AREA)
+        bl = cv2.resize(cv2.GaussianBlur(full, (0, 0), 3), (W, H), interpolation=cv2.INTER_LINEAR)
+        bl = np.dstack([bl, np.full((H, W), 255, np.uint8)])
+        return dict(small=small, blur=skia.Image.fromarray(bl, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), indoor=indoor)
+
     # ------------------------------------------------------------ entry
     def render(self, shot, frame):
         """Returns an RGB array for frame number `frame` of the video."""
@@ -67,7 +80,7 @@ class Renderer:
     def grade(self, a, shot, t):
         sp = shot['spec']
         gray = cv2.cvtColor(cv2.cvtColor(a, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
-        sat = 1.14 if sp.get('light') not in ('night', 'frozen') else 1.1
+        sat = 1.07 if sp.get('light') not in ('night', 'frozen') else 1.08
         a = cv2.addWeighted(a, sat, gray, 1 - sat, 0)
         small = cv2.resize(a, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
         glow = cv2.GaussianBlur(cv2.subtract(small, (205, 205, 205, 0)), (0, 0), 5)
@@ -126,6 +139,8 @@ class Renderer:
             dx, dy = math.sin(t * 27) * k, math.cos(t * 21) * k
         elif m == 'still':
             z = 1.0 + .012 * u
+        if sp.get('size') in ('close', 'xclose') and m in ('punch', 'push', 'pull'):
+            z = 1 + (z - 1) * .4                                   # a big zoom crops the head off a close up
         if sp.get('hit') is not None and t >= sp['hit']:          # a small bump on a word
             e = t - sp['hit']
             z *= 1 + .05 * math.exp(-e * 7)
@@ -177,7 +192,8 @@ class Renderer:
     def world(self, cv, sp, shot, t, frame):
         z, dx, dy, piv = self.moves(sp, shot, t)
         cam = sp['cam3']
-        indoor = sp['set'] in ('hospital', 'living', 'kitchen', 'bedroom', 'school', 'music', 'tower')
+        info = self.surround(sp['plate'], sp['light'])
+        indoor = info['indoor']
         cv.save()
         self.apply(cv, z, dx, dy, piv)
         img = self.plate(sp['plate'])
@@ -190,23 +206,41 @@ class Renderer:
 
         drawables = []
         for a in sp['actors']:
-            drawables.append((a['y'], 'actor', a))
+            if not a.get('ots'):
+                drawables.append((a['y'], 'actor', a))
         for p in sp['props']:
             drawables.append((p['y'], 'prop', p))
         drawables.sort(key=lambda d: -d[0])
         fgy = sp.get('fgy', 1.0) if sp.get('fg') else None
-        cv.save()
-        self.apply(cv, z, dx, dy, piv, 1.0)
+        move = (z, dx, dy, piv)
         behind = [d for d in drawables if fgy is None or d[0] > fgy]
         front = [d for d in drawables if fgy is not None and d[0] <= fgy]
+        def put(kind, d):
+            if kind == 'actor':
+                self.actor(cv, sp, shot, d, t, frame, move, info)
+            else:
+                cv.save(); self.apply(cv, z, dx, dy, piv)
+                self.prop(cv, sp, shot, d, t, frame)
+                cv.restore()
         for _, kind, d in behind:
-            (self.actor if kind == 'actor' else self.prop)(cv, sp, shot, d, t, frame)
+            put(kind, d)
         if fgy is not None:
+            cv.save(); self.apply(cv, z, dx, dy, piv)
             cv.drawImageRect(self.plate(sp['fgplate']), skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+            cv.restore()
         for _, kind, d in front:
-            (self.actor if kind == 'actor' else self.prop)(cv, sp, shot, d, t, frame)
-        cv.restore()
-        self.fx(cv, sp, shot, t, frame, (z, dx, dy, piv))
+            put(kind, d)
+        for a in sp['actors']:
+            if a.get('ots'):
+                self.shoulder(cv, sp, shot, a, t, frame, info)
+        if sp.get('dress'):
+            kind, side = sp['dress']
+            scene.dress_shot(cv, kind, sp['light'], shot['i'], side, t, z)
+        if sp.get('passer'):
+            kind, at, dur, way = sp['passer']
+            if at <= t <= at + dur:
+                scene.passer(cv, kind, t - at, dur, way, sp['light'], shot['i'] * 7 + 3)
+        self.fx(cv, sp, shot, t, frame, move)
         self.overlays(cv, sp, shot, t)
 
     # ------------------------------------------------------------ characters
@@ -228,51 +262,47 @@ class Renderer:
 
     def talking(self, who, T):
         for s, e, sp in self.speaking:
-            if s <= T <= e and who in SPEAKER[sp]:
+            if s <= T <= e and who in self.show.speakers.get(sp, ()):
                 return True
         return False
 
-    def actor(self, cv, sp, shot, a, t, frame):
+    def animate(self, sp, shot, a, t, frame):
+        """Everything about a character this frame: -> (pose, face, x, y, z, frozen, T, effects)"""
         who = a['who']
         ch = self.show.cast[who]
-        frozen = bool(sp.get('frozen')) and who not in HEROES and not a.get('alive')
+        frozen = bool(sp.get('frozen')) and not self.show.hero(who) and not a.get('alive')
         tt = a.get('at', .9) if frozen else t
         T = frame / self.show.fps
-        seed = (sum(map(ord, who)) * 37 + int(a['x'] * 10)) & 0xffff
+        seed = (zlib.crc32(who.encode()) + int(a['x'] * 10)) & 0xffff
         p, f, po, since = self.state(a, tt)
         x, y, zz = a['x'], a['y'], a.get('z', 0)
-        yaw = a.get('yaw')
-        # walking / running
+        turn = a.get('turn', 0.0)
+        walking = False
         if 'walk' in a:
             x0, y0 = a['walk']
-            dur = a.get('wt', shot['dur'] * .85)
+            dur = a.get('wt', shot['dur'] * .9)
             u = min(1, tt / max(.2, dur))
             x = x0 + (a['x'] - x0) * u
             y = y0 + (a['y'] - y0) * u
             if u < 1:
+                walking = True
                 rate = a.get('rate', 2.1)
                 ph = tt * rate * math.pi
-                lift = 9 if rate < 3 else 17
-                p['lfy'] = max(0, math.sin(ph)) * lift
-                p['rfy'] = max(0, -math.sin(ph)) * lift
-                p['lfx'] = math.cos(ph) * 7
-                p['rfx'] = -math.cos(ph) * 7
-                p['hop'] += abs(math.sin(ph)) * (5 if rate < 3 else 10)
-                if po in ('idle', 'hips'):
-                    sw = math.cos(ph) * .28
-                    p['lx'], p['rx'] = .18 + sw, .18 - sw
-                    p['ly'] = p['ry'] = .86
-                p['lean'] += (3 if rate < 3 else 8) * (1 if a['x'] > x0 else -1)
-                if yaw is None:
-                    yaw = .55 if a['x'] > x0 else -.55
-        if yaw is None:
-            others = [b['x'] for b in sp['actors'] if b is not a]
-            yaw = 0.0
-            if others:
-                m = sum(others) / len(others)
-                yaw = max(-.32, min(.32, (m - x) * .5))
-        p['yaw'] += yaw
-        # alive: breathing sway, blinks, glances, talking
+                way = 1 if a['x'] >= x0 else -1
+                if a.get('crawl'):
+                    p['crawl'], p['turn'], p['phase'] = 1, way, ph
+                elif p['sit'] < .5:
+                    acting.walk(p, ph, way, rate, po)
+        if a.get('crawl') and not walking:
+            p['crawl'], p['turn'], p['phase'] = 1, a.get('face_way', 1), (0 if frozen else T * 3)
+        if 'rise' in a:
+            z0, z1 = a['rise']
+            u = ease(min(1, tt / max(.2, a.get('wt', shot['dur'] * .9))))
+            zz = z0 + (z1 - z0) * u + (0 if frozen else math.sin(T * 2.4) * .03)
+        if not walking and not p['crawl']:
+            p['turn'] += turn
+        p['yaw'] += a.get('yaw') or 0.0
+        effects = []
         if not frozen:
             ph = seed % 100 / 7
             p['tilt'] += math.sin(T * 1.3 + ph) * 1.8
@@ -284,6 +314,10 @@ class Renderer:
                 f['lid'] = max(f['lid'], 1 - abs(bl - .08) / .08)
             g = int((T + ph) / 1.7)
             f['px'] += ((g * 2654435761 >> 8) % 5 - 2) * .9
+            if not walking and not p['crawl'] and not a.get('jump') and not a.get('wiggle') and not a.get('gags') and not a.get('calm'):
+                acting.gesture(p, f, who, po, T, since, a.get('item'), a.get('item_l'), shot['i'])
+            for name, at in a.get('gags', ()):
+                effects += acting.gag(p, f, name, t - at)
             if self.talking(who, T):
                 e = self.env[min(frame, len(self.env) - 1)]
                 if f['eye'] != 'shut':
@@ -296,55 +330,88 @@ class Renderer:
         hop = a.get('jump')
         if hop and not frozen:
             p['hop'] += abs(math.sin(t * hop[1] * math.pi)) * hop[0]
-        # place it
+        if sp.get('size') in ('close', 'xclose'):      # a big jump would carry the face out of a close up
+            p['hop'] *= .2
+        return p, f, x, y, zz, frozen, (0 if frozen else T), effects
+
+    def actor(self, cv, sp, shot, a, t, frame, move, info):
+        who = a['who']
+        ch = self.show.cast[who]
+        p, f, x, y, zz, frozen, T, effects = self.animate(sp, shot, a, t, frame)
         size = self.show.height(who) * a.get('s', 1.0)
         foot = C.project(sp['cam3'], (x, y, zz))
         top = C.project(sp['cam3'], (x, y, zz + size))
         if foot[2] <= .2:
             return
-        k = (foot[1] - top[1]) / P.height_units(ch)
-        u, v = foot[0], foot[1]
-        cv.save()
-        if a.get('shadow', True) and zz < .05 and abs(a.get('rot', 0)) < 30:
-            sw = 62 * k
-            cv.drawOval(skia.Rect.MakeXYWH(u - sw, v - sw * .2, sw * 2, sw * .42), fill('#1a0f2e', .34, blur=max(1, sw * .1)))
-        cv.translate(u, v)
-        cv.scale(-k if a.get('flip') else k, k)
-        if a.get('rot'):
-            h = P.height_units(ch)
-            cv.translate(0, -h * .5)
-            cv.rotate(a['rot'])
-            cv.translate(0, h * .5)
-        light = sp['light']
-        tint = TINT['in_night' if light == 'night' and sp['set'] in ('hospital', 'bedroom', 'living', 'kitchen', 'tower') else light]
-        if frozen:
-            tint = (tint[0] * .80, tint[1] * .93, tint[2] * 1.08)
-        elif sp.get('frozen'):
-            tint = (1.0, .98, .95)
-            cv.drawCircle(0, -P.height_units(ch) * .5, 150, fill('#ffd98a', .16, blur=55))
-        layer = max(abs(c - 1) for c in tint) > .02 or frozen
-        if layer:
-            r, g, b = tint
-            m = [r, 0, 0, 0, 0, 0, g, 0, 0, 0, 0, 0, b, 0, 0, 0, 0, 0, 1, 0]
-            if frozen:          # pull towards a pale ice blue
-                s = .42
-                lr, lg, lb = .30 * s, .59 * s, .11 * s
-                m = [r * (1 - s + lr), r * lg, r * lb, 0, .02, g * lr, g * (1 - s + lg), g * lb, 0, .03, b * lr, b * lg, b * (1 - s + lb), 0, .07, 0, 0, 0, 1, 0]
-            paint = skia.Paint(ColorFilter=skia.ColorFilters.Matrix(m))
-            h = P.height_units(ch)
-            cv.saveLayer(skia.Rect.MakeLTRB(-230, -h - 130, 230, 40), paint)
-        itm = {}
+        hu = P.height_units(ch)
+        zm, dx, dy, piv = move
+        k = (foot[1] - top[1]) / hu * zm
+        u = piv[0] + dx + (foot[0] - piv[0]) * zm
+        v = piv[1] + dy + (foot[1] - piv[1]) * zm
+        wide = 300 if abs(a.get('rot', 0)) > 20 or a.get('gags') or p['crawl'] else 185
+        x0, x1 = max(-60, int(u - wide * k)), min(W + 60, int(u + wide * k))
+        y0, y1 = max(-60, int(v - (hu + 190) * k)), min(H + 60, int(v + (90 if wide > 200 else 45) * k))
+        a['_screen'] = (u, v, k, v - hu * k)
+        if x1 - x0 < 8 or y1 - y0 < 8:
+            return
+        items = {}
         for side in ('r', 'l'):
             it = a.get('item' if side == 'r' else 'item_l')
             if it:
-                itm[side] = I.item(it)
-        P.draw(cv, ch, p, f, t=0 if frozen else T, items=itm, rim=RIM[light])
-        if layer:
-            cv.restore()
-        cv.restore()
-        a['_screen'] = (u, v, k, v - P.height_units(ch) * k)
+                items[side] = self.show.item(it)
+        rot = a.get('rot', 0)
+        light = sp['light']
+
+        def body(c):
+            if a.get('flip'):
+                c.scale(-1, 1)
+            if rot:
+                c.translate(0, -hu * .5); c.rotate(rot); c.translate(0, hu * .5)
+            P.draw(c, ch, p, f, t=T, items=items, rim=RIM[light])
+
+        tint = scene.light_at(info['small'], foot[0], foot[1] - (foot[1] - top[1]) * .5)
+        warm = bool(sp.get('frozen')) and self.show.hero(who)    # the one who can still move keeps a warm light
+        if warm:
+            tint = (max(tint[0], 1.10), max(tint[1], 1.02), .94)
+            cv.drawCircle(u, v - hu * .5 * k, 150 * k, fill('#ffd98a', .15, blur=min(80, 55 * k)))
+        box = (x0, y0, x1, y1, u, v, k)
+        lit, base = scene.puppet_layer(body, box, k, light, tint, info['blur'], frozen, warm)
+        floor = a.get('shadow', True) and abs(rot) < 30
+        if floor and zz < .06:
+            scene.shadows(cv, base, box, k, light, standing=p['sit'] < .5 and not p['crawl'])
+        elif floor and ('rise' in a or a.get('float')):     # off the ground: a faint shadow stays on the floor
+            g = C.project(sp['cam3'], (x, y, 0))
+            gu, gv = piv[0] + dx + (g[0] - piv[0]) * zm, piv[1] + dy + (g[1] - piv[1]) * zm
+            fade = max(.3, 1 - zz * .5)
+            cv.drawOval(skia.Rect.MakeXYWH(gu - 55 * k * fade, gv - 10 * k, 110 * k * fade, 20 * k), fill('#140a28', .4 * fade, blur=7 * k))
+        sigma = 0.0
+        if sp.get('fstop_'):
+            sigma = min(7.0, abs(foot[2] - sp['focus']) / max(.3, foot[2]) * 9.0 / sp['fstop_'])
+        cv.drawImage(lit, x0, y0, skia.SamplingOptions(skia.FilterMode.kLinear), scene.paint(blur=sigma if sigma > .9 else 0))
+        for name, et in effects:
+            if name == 'dust':
+                cards.effect(cv, 'dust', et, (u, v), shot)
+            elif name == 'stars' and et < 1.6:
+                for i in range(4):
+                    ang = et * 7 + i * math.pi / 2
+                    cards.emote_star(cv, u + math.cos(ang) * 78 * k, v - (hu - 6) * k + math.sin(ang) * 22 * k, 16 * k)
         if a.get('emote') and t >= a.get('emote_t', 0):
-            cards.emote(cv, a['emote'], u + 70 * k, v - (P.height_units(ch) + 18) * k, max(.7, k), t - a.get('emote_t', 0), a['x'])
+            cards.emote(cv, a['emote'], u + 70 * k, v - (hu + 18) * k, max(.7, k), t - a.get('emote_t', 0), a['x'])
+
+    def shoulder(self, cv, sp, shot, a, t, frame, info):
+        """Over the shoulder: this character fills one near corner, seen from behind and out of focus."""
+        ch = self.show.cast[a['who']]
+        side = a['ots']
+        p, f, _, _, _, frozen, T, _ = self.animate(sp, shot, a, t, frame)
+        p['back'], p['turn'], p['sit'], p['crawl'] = 1, -side * .55, 0, 0
+        b = P.BODY[ch.get('kind', 'child')]
+        k = 250 / b['rx']
+        u = W / 2 + side * (W / 2 - 190) + side * 60 * (1 - min(1, t / max(.3, shot['dur'])))
+        v = H * .70 - b['head'] * k
+        box = (max(-60, int(u - 190 * k)), max(-60, int(v - (P.height_units(ch) + 80) * k)), min(W + 60, int(u + 190 * k)), H + 40, u, v, k)
+        tint = tuple(c * .62 for c in scene.light_at(info['small'], W / 2, H / 2))
+        lit, _ = scene.puppet_layer(lambda c: P.draw(c, ch, p, f, t=T), box, k, sp['light'], tint, info['blur'], frozen)
+        cv.drawImage(lit, box[0], box[1], skia.SamplingOptions(skia.FilterMode.kLinear), scene.paint(blur=7))
 
     def prop(self, cv, sp, shot, o, t, frame):
         frozen = bool(sp.get('frozen')) and not o.get('alive')
@@ -386,7 +453,7 @@ class Renderer:
         elif o['item'] == 'string':
             pass
         else:
-            I.item(o['item'])(cv, 1)
+            self.show.item(o['item'])(cv, 1)
         cv.restore()
         if o.get('string'):
             sx, sy, sz = o['string']
@@ -399,7 +466,7 @@ class Renderer:
         T = frame / self.show.fps
         frozen = sp.get('frozen')
         light = sp['light']
-        indoor = sp['set'] in ('hospital', 'living', 'kitchen', 'bedroom', 'school', 'music', 'tower')
+        indoor = self.surround(sp['plate'], light)['indoor']
         r = random.Random(shot['i'] * 13 + 5)
         clock = shot['t0'] if frozen else T
         z, dx, dy, piv = move
@@ -447,6 +514,6 @@ class Renderer:
         if sp.get('label'):
             cards.label(cv, sp['label'], t)
         if sp.get('big'):
-            cards.big(cv, sp['big'], t, sp.get('big_y', 880))
+            cards.big(cv, sp['big'], t, sp.get('big_y', 985))
         if sp.get('counter'):
             cards.counter(cv, sp['counter'], t, shot['dur'])

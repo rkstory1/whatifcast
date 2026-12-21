@@ -3,7 +3,8 @@
 #   setup.sh check       what is installed and what is missing (changes nothing)
 #   setup.sh install     installs what is missing: Blender, ffmpeg, a Python environment, the Poppins font
 #   setup.sh new NAME    a new project from the starter template
-#   setup.sh demo        copies the demo story (voices included, no credits) and renders one still per shot
+#   setup.sh demo        copies the demo story (voices included, no credits), stills of the first 30 shots (about 2 minutes)
+#   setup.sh demo all    every shot of the demo (about 12 minutes on a recent Mac: about 400 Blender plates)
 # Shared installs live in ~/.whatifcast. Projects live in $WHATIFCAST_HOME (default ~/whatifcast-videos).
 set -e
 SKILL="$(cd "$(dirname "$0")/.." && pwd)"
@@ -59,7 +60,13 @@ demo() {
   cd "$D"
   "$VENV/bin/python" "$SKILL/scripts/voice.py" --prep
   "$VENV/bin/python" "$SKILL/scripts/voice.py" >/dev/null
-  "$VENV/bin/python" "$SKILL/engine/render.py" . stills
+  if [ "$1" = all ]; then
+    echo "Rendering every plate and still: about 12 minutes."
+    "$VENV/bin/python" "$SKILL/engine/render.py" . stills
+  else
+    echo "Rendering the first 30 shots: about 2 minutes. 'setup.sh demo all' does all of them (about 12 minutes)."
+    "$VENV/bin/python" "$SKILL/engine/render.py" . stills --shots 0-29
+  fi
   echo "open $D/sheets"
 }
-case "$1" in check) check;; install) install;; new) new "$2";; demo) demo;; *) sed -n '2,7p' "$0";; esac
+case "$1" in check) check;; install) install;; new) new "$2";; demo) demo "$2";; *) sed -n '2,8p' "$0";; esac

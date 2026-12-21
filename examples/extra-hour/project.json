@@ -86,5 +86,20 @@
     "mystery"
    ]
   }
+ },
+ "speakers": {
+  "MUM": [
+   "mum",
+   "mum_work",
+   "mum_bed"
+  ],
+  "JUNO": [
+   "juno",
+   "juno_big"
+  ],
+  "BRAM": [
+   "bramble",
+   "bramble_det"
+  ]
  }
 }

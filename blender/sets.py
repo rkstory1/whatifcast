@@ -81,8 +81,8 @@ def hospital(v):
 
 # ---------------------------------------------------------------- living room (home)
 def living(v):
-    room('#ffcf87', None, '#fff3dd', '#e98a5b')
-    dots(-4.4, 4.4, 1.15, 3.0, 2.985, '#ffb866', .55)
+    room('#f4e6c8', None, '#fff6e8', '#4f9c97')
+    dots(-4.4, 4.4, 1.15, 3.0, 2.985, '#e6cfa2', .55)
     window(1.9, 2.96, 1.1, 1.6, 1.3, glass='#1d2f6f' if v.get('night') else '#9fdcff', curtain='#e8603c')
     rug(.0, .7, 2.1, 1.2)
     sofa(-1.55, 2.25, v.get('sofa', '#2a9d8f'))
@@ -107,7 +107,7 @@ def living(v):
 
 # ---------------------------------------------------------------- kitchen
 def kitchen(v):
-    room('#9fd9c6', checker('#f4ede0', '#e8714a', .42), '#fff6e6', '#f6e3c0')
+    room('#9fd9c6', checker('#f4ede0', '#c98a63', .42), '#fff6e6', '#cfe4f0')
     box(0, 2.93, .95, 8.8, .03, .9, brick('#ffffff', '#f2f7ff', '#b8d8d0', .3, .15, True, .012), 0)
     for x in (-3.3, -2.45, -1.6):
         box(x, 2.6, 0, .83, .65, .86, '#2a9d8f', .03)

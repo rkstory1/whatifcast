@@ -12,5 +12,6 @@ Needs: macOS or Linux, Blender 4.2 or newer, ffmpeg, Python 3.10 to 3.13. Narrat
 account. Font: Poppins (SIL Open Font License).
 
 The example in `examples/extra-hour` is a complete 10 minute story with its voices.
+Projects go in `$WHATIFCAST_HOME` (default `~/whatifcast-videos`).
 
 Licence: MIT.

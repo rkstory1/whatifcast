@@ -17,8 +17,8 @@ LIGHT = {
     'night':   ('#8fb0ff', 1.1, (40, 10, -30), '#4a5ac0', .55, 0.05),
     'frozen':  ('#9fc4ff', 1.5, (45, 12, -28), '#5a55c8', .65, 0.10),
     # indoors: a window light from the front left, warm bounce
-    'in_day':    ('#fff0d4', 2.3, (56, 0, -28), '#ffe9d0', .66, 0.0),
-    'in_warm':   ('#ffcf8a', 2.2, (60, 0, -38), '#ffc6a0', .55, 0.0),
+    'in_day':    ('#fff4e4', 2.3, (56, 0, -28), '#dfe6ff', .66, 0.0),
+    'in_warm':   ('#ffe2b8', 2.2, (60, 0, -38), '#cfd2ff', .60, 0.0),
     'in_night':  ('#a8bcff', .9, (52, 0, -34), '#6a70c8', .42, 0.0),
     'in_frozen': ('#a6d4ff', 1.3, (52, 0, -34), '#7a6fe0', .50, 0.05),
 }
@@ -78,6 +78,10 @@ def light(s, name, interior):
 
 def main():
     jobs = json.load(open(sys.argv[sys.argv.index('--') + 1]))
+    own = os.path.join(jobs.get('project', ''), 'sets.py')
+    if os.path.exists(own):                  # the story's own places, without touching the skill
+        import runpy
+        sets.SETS.update(runpy.run_path(own)['SETS'])
     for wj in jobs['worlds']:
         todo = [x for x in wj['shots'] if not os.path.exists(x['file'])]
         if not todo:

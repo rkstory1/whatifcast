@@ -355,6 +355,9 @@ def build(root):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', out, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                         '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', final], check=True)
         print('sound:', final)
+    else:
+        sys.exit('sound: out/video.mp4 is not there yet, so NO final.mp4 was made. Wait for "render.py . video" to finish, '
+                 'then run sound.py again (or chain them: render.py . video && sound.py .).')
 
 if __name__ == '__main__':
     build(os.path.abspath(sys.argv[1]))

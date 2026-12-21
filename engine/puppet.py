@@ -14,13 +14,13 @@ INK = '#123a45'          # the outline colour of the whole cast (deep teal, our 
 # ---------------------------------------------------------------- characters
 BASE = dict(kind='child', skin='#ffeccb', skin_shade='#f2c99a', hair='#d9572b', hair_hi='#f48a4a', hair_style='tuft',
             top='#f2a517', top_shade='#d9800b', top_hi='#ffc54a', shirt='#fff6e6', pants='#2f4a7d', shoes='#e8483b',
-            outfit='jacket', accent='#1fb5a3', glasses=False, beard=None, hat=None, ink=INK, iris='#123a45', lashes=False)
+            outfit='jacket', accent='#1fb5a3', glasses=False, beard=None, hat=None, ink=INK, iris='#123a45', lashes=False, hero=False)
 
 BODY = {  # hip_y, shoulder_y, head_y, head_rx, head_ry, shoulder_half, arm_len, leg_w, arm_w, torso_hem
     'baby': dict(hip=-24, sh=-52, head=-91, rx=45, ry=41, sw=18, arm=33, lw=17, aw=15, hem=-22),
     'teen': dict(hip=-76, sh=-134, head=-184, rx=53, ry=49, sw=28, arm=73, lw=19, aw=17, hem=-70),
     'little': dict(hip=-36, sh=-72, head=-118, rx=50, ry=46, sw=22, arm=46, lw=17, aw=15, hem=-32),
-    'child': dict(hip=-55, sh=-102, head=-150, rx=54, ry=49, sw=26, arm=62, lw=19, aw=17, hem=-50),
+    'child': dict(hip=-62, sh=-109, head=-157, rx=54, ry=49, sw=26, arm=62, lw=19, aw=17, hem=-57),
     'adult': dict(hip=-98, sh=-168, head=-219, rx=52, ry=50, sw=32, arm=86, lw=21, aw=19, hem=-90),
     'big': dict(hip=-92, sh=-168, head=-218, rx=51, ry=47, sw=46, arm=88, lw=27, aw=25, hem=-84),
     'old': dict(hip=-86, sh=-150, head=-199, rx=51, ry=49, sw=31, arm=80, lw=20, aw=19, hem=-78),
@@ -33,7 +33,7 @@ def height_units(ch):
 # ---------------------------------------------------------------- poses
 # hands are offsets from the shoulder in arm lengths; +x is outward (away from the body), +y is down
 P0 = dict(lx=.16, ly=.93, rx=.16, ry=.93, lb=1, rb=1, lean=0, hx=0, hy=0, tilt=0, yaw=0, pitch=0, squash=0,
-          sit=0, lfx=0, lfy=0, rfx=0, rfy=0, hop=0, rot=0, back=0, lh='relax', rh='relax', lfront=1, rfront=1)
+          sit=0, lfx=0, lfy=0, rfx=0, rfy=0, hop=0, rot=0, back=0, turn=0, crawl=0, lh='relax', rh='relax', lfront=1, rfront=1)
 
 POSES = {
     'idle': {},
@@ -347,14 +347,21 @@ def _eye(cv, ch, x, y, f, w, h, side):
         ex = x + side * w * .9
         cv.drawLine(ex, max(cut, y - h * .55), ex + side * 6, max(cut, y - h * .55) - 4, stroke(ink, 3.2))
 
-def draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch):
+def draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch, turn=0.0):
     ink = ch['ink']
-    ox, oy = yaw * rx * .34, pitch * ry * .2
+    at = abs(turn)
+    far = 1 if turn > 0 else 0                          # the eye on the far side of a turned head
+    ox, oy = (yaw * .34 + turn * .42) * rx, pitch * ry * .2
     squeeze = [1 - max(0, -yaw) * .06 - max(0, yaw) * .2, 1 - max(0, yaw) * .06 - max(0, -yaw) * .2]
+    if at > .05:
+        squeeze[far] *= 1 - .45 * at
     ey = hy + ry * .04 + oy
-    exs = [hx + ox - rx * .37 * (1 - .12 * abs(yaw)), hx + ox + rx * .37 * (1 - .12 * abs(yaw))]
+    spread = rx * .37 * (1 - .12 * abs(yaw)) * (1 - .30 * at)
+    exs = [hx + ox - spread, hx + ox + spread]
     for i, side in enumerate((-1, 1)):
         ex = exs[i]
+        if at > .8 and i == far:
+            continue
         if f['blush'] > .02:
             bx, by = ex + side * rx * .14, ey + ry * .33
             cv.drawOval(skia.Rect.MakeXYWH(bx - 11, by - 6.5, 22, 13), fill('#ff7f66', .42 * f['blush'], blur=4.5))
@@ -381,13 +388,15 @@ def draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch):
             shape(cv, d, '#8fdcff', ink, 2.0)
     # nose
     nx, ny = hx + ox * 1.25, ey + ry * .26
+    nd = -1 if turn < -.05 else 1
     q = skia.Path()
-    q.moveTo(nx - 2, ny - 4)
-    q.quadTo(nx + 6 + yaw * 6, ny + 1, nx - 2, ny + 3)
-    cv.drawPath(q, stroke(mix(ch['skin_shade'], '#8a3b20', .35), 3.4))
+    q.moveTo(nx - 2 * nd, ny - 4)
+    q.quadTo(nx + (6 + abs(yaw) * 6 + at * 10) * nd, ny + 1, nx - 2 * nd, ny + 3)
+    if at <= .6:
+        cv.drawPath(q, stroke(mix(ch['skin_shade'], '#8a3b20', .35), 3.4))
     # mouth
-    mx, my = hx + ox * 1.1 + f['mx'], hy + ry * .55 + oy * .9
-    half = rx * .2 * f['mw']
+    mx, my = hx + ox * 1.15 + f['mx'], hy + ry * .55 + oy * .9
+    half = rx * .2 * f['mw'] * (1 - .3 * at)
     o, c, r = max(0, f['mo']), f['mc'], f['mr']
     if o < .08:
         q = skia.Path()
@@ -419,19 +428,22 @@ def draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch):
         shape(cv, p, ch['hair'], ink, 2.6)
     if ch.get('glasses'):
         for i in range(2):
+            if at > .8 and i == far:
+                continue
             cv.drawCircle(exs[i], ey, rx * .27, stroke('#3b2f52', 4.2))
             cv.drawCircle(exs[i], ey, rx * .27, fill('#bfeaff', .14))
             cv.drawLine(exs[i] - 9, ey - 9, exs[i] - 3, ey - 14, stroke('#ffffff', 3, .8))
         cv.drawLine(exs[0] + rx * .27, ey - 2, exs[1] - rx * .27, ey - 2, stroke('#3b2f52', 4))
 
-def draw_head(cv, ch, hx, hy, rx, ry, f, yaw, pitch, bounce=0.0, rim='#ffd9a0', back=False):
+def draw_head(cv, ch, hx, hy, rx, ry, f, yaw, pitch, bounce=0.0, rim='#ffd9a0', back=False, turn=0.0):
     ink = ch['ink']
+    at = abs(turn)
     if ch.get('kind') == 'baby':
         ch = dict(ch, hair_style='baby')
-    _hair_back(cv, ch, hx - yaw * 5, hy, rx, ry)
+    _hair_back(cv, ch, hx - yaw * 5 - turn * rx * .2, hy, rx, ry)
     head = squircle(hx, hy, rx, ry, 2.45)
     for s in (-1, 1):                                  # ears
-        if s * yaw < .35:
+        if s * yaw < .35 and at < .3:
             ex = hx + s * (rx * .99) - yaw * 8
             shape(cv, oval(ex, hy + ry * .14, 9, 12), ch['skin'], ink, 3.4)
     cv.drawPath(head, stroke(ink, 7.6))
@@ -446,7 +458,7 @@ def draw_head(cv, ch, hx, hy, rx, ry, f, yaw, pitch, bounce=0.0, rim='#ffd9a0', 
     cv.drawPath(edge, stroke(rim, 6, .75, blur=1.6))   # warm rim light on the right edge
     cv.restore()
     for s in (-1, 1):                                  # inner ear line
-        if s * yaw < .35:
+        if s * yaw < .35 and at < .3:
             ex = hx + s * (rx * 1.02) - yaw * 8
             cv.drawArc(skia.Rect.MakeXYWH(ex - 4, hy + ry * .14 - 5, 8, 10), 90 if s < 0 else -90, 150, False, stroke(ch['skin_shade'], 2.4))
     if back:                                           # seen from behind: hair covers the head, no face
@@ -466,12 +478,25 @@ def draw_head(cv, ch, hx, hy, rx, ry, f, yaw, pitch, bounce=0.0, rim='#ffd9a0', 
             cv.drawPath(q, stroke(ch['hair_hi'], 4.2))
             cv.restore()
     else:
-        draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch)
-    _hair_front(cv, ch, hx, hy, rx, ry, yaw, bounce)
+        draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch, turn)
+    _hair_front(cv, ch, hx - turn * rx * .09, hy, rx, ry, yaw + turn * .9, bounce)
+    if at >= .3 and not back:
+        near = -1 if turn > 0 else 1
+        ex = hx + near * rx * (.99 - .72 * min(1, at))          # the near ear moves towards the middle
+        shape(cv, oval(ex, hy + ry * .16, 9.5, 12.5), ch['skin'], ink, 3.2)
+        cv.drawArc(skia.Rect.MakeXYWH(ex - 4, hy + ry * .16 - 5, 8, 10), 90 if near < 0 else -90, 150, False, stroke(ch['skin_shade'], 2.6))
+    if at > .6 and not back:                                    # in profile the nose breaks the outline
+        d = 1 if turn > 0 else -1
+        ny = hy + ry * .30 + pitch * ry * .2
+        nose = skia.Path()
+        nose.moveTo(hx + d * rx * .90, ny - 11)
+        nose.cubicTo(hx + d * rx * 1.20, ny - 6, hx + d * rx * 1.22, ny + 9, hx + d * rx * .92, ny + 9)
+        cv.drawPath(nose, stroke(ink, 6.4))
+        cv.drawPath(nose, fill(ch['skin']))
 
-def _torso(cv, ch, b, cx_top, cx_bot, sh, hem, sw, yaw):
+def _torso(cv, ch, b, cx_top, cx_bot, sh, hem, sw, yaw, turn=0.0):
     ink = ch['ink']
-    w = 1 - abs(yaw) * .14
+    w = 1 - abs(yaw) * .14 - abs(turn) * .26
     hw, hb = sw * w + 5, sw * w * 1.12 + 5
     body = skia.Path()
     body.moveTo(cx_top - hw * .55, sh - 5)
@@ -486,8 +511,8 @@ def _torso(cv, ch, b, cx_top, cx_bot, sh, hem, sw, yaw):
     cv.drawPath(body, fill(ch['top'], shader=lin((cx_top - hw, sh), (cx_top + hw, hem), [ch['top_hi'], ch['top'], ch['top_shade']], [0, .45, 1])))
     cv.save()
     cv.clipPath(body, doAntiAlias=True)
-    mx = cx_top + yaw * sw * .5
-    bx = cx_bot + yaw * sw * .5
+    mx = cx_top + (yaw * .5 + turn * .78) * sw
+    bx = cx_bot + (yaw * .5 + turn * .78) * sw
     H = hem - sh
     if o == 'jacket':
         v = path([(mx - hw * .42, sh - 8), (mx + hw * .42, sh - 8), (mx + 1, sh + H * .48), (mx - 1, sh + H * .48)], True)
@@ -561,11 +586,18 @@ def draw(cv, ch, p, f, t=0.0, items=None, rim='#ffd9a0'):
     cx_bot = 0.0
     cx_top = math.sin(lean) * (hip - sh) * 1.0
     yaw, pitch = p['yaw'], p['pitch']
+    turn = max(-1.0, min(1.0, p.get('turn', 0)))
+    at = abs(turn)
+    far = (1 if turn > 0 else -1) if at > .25 else 0     # this side of the body is behind the torso
+    if p.get('crawl', 0) > .5:
+        _crawl(cv, ch, p, f, b, t, rim)
+        cv.restore()
+        return
     # legs
     legs = []
-    for s, fx, fy in ((-1, p['lfx'], p['lfy']), (1, p['rfx'], p['rfy'])):
-        hx0 = s * b['sw'] * .48
-        foot = (s * b['sw'] * .58 + fx + yaw * 3, -7 - fy)
+    for s, fx, fy in sorted(((-1, p['lfx'], p['lfy']), (1, p['rfx'], p['rfy'])), key=lambda q: q[0] != far):
+        hx0 = s * b['sw'] * .48 * (1 - .65 * at)
+        foot = (s * b['sw'] * .58 * (1 - .6 * at) + fx + yaw * 3, -7 - fy)
         if sit > .5:
             knee = (s * b['sw'] * 1.25 + fx, hip + 12)
             leg = _noodle((hx0, hip), knee, (s * b['sw'] * .9 + fx, foot[1]))
@@ -578,23 +610,27 @@ def draw(cv, ch, p, f, t=0.0, items=None, rim='#ffd9a0'):
     for leg, foot, s in legs:
         _tube(cv, leg, b['lw'], ch['pants'], ink, 3.6, mix(ch['pants'], '#ffffff', .25))
     for leg, foot, s in legs:
-        sx, sy = foot[0] + s * 2 + yaw * 6, foot[1]
+        sx, sy = foot[0] + s * 2 * (1 - at) + yaw * 6 + turn * 6, foot[1]
         w = b['lw'] * .84
+        cv.save()
+        if turn < -.3:                                   # the toe points where the body faces
+            cv.translate(sx, sy); cv.scale(-1, 1); cv.translate(-sx, -sy)
         shoe = smooth([(sx - w, sy - 3), (sx - w * .2, sy - 8), (sx + w * .9, sy - 5), (sx + w * 1.12 + s * 2, sy + 4),
                        (sx + w * .5, sy + 8), (sx - w * .8, sy + 8), (sx - w * 1.1, sy + 3)])
         shape(cv, shoe, ch['shoes'], ink, 3.6)
         cv.drawLine(sx - w * .8, sy + 4.5, sx + w * .8, sy + 4.5, stroke('#ffffff', 3.4, .9))
+        cv.restore()
     # arm geometry
     arms = []
     L = b['arm']
     for s, ax, ay, bend, hand, front, key in ((-1, p['lx'], p['ly'], p['lb'], p['lh'], p['lfront'], 'l'),
                                               (1, p['rx'], p['ry'], p['rb'], p['rh'], p['rfront'], 'r')):
-        shx = cx_top + s * b['sw'] * (1 - abs(yaw) * .14) * .94
+        shx = cx_top + s * b['sw'] * (1 - abs(yaw) * .14 - at * .55) * .94 - turn * b['sw'] * .18
         shy = sh + 10
         tx, ty = shx + s * ax * L, shy + ay * L
         ty += math.sin(t * 2.2 + ch.get('phase', 0) + .6) * .9
         e, h = _ik(shx, shy, tx, ty, L * .52, L * .5, -s * (1 if bend >= 0 else -1))
-        arms.append(((shx, shy), e, h, hand, s, key, front and not (s * yaw > .55)))
+        arms.append(((shx, shy), e, h, hand, s, key, front and not (s * yaw > .55) and s != far))
 
     def arm(a):
         s0, e, h, hand, side, key, _ = a
@@ -621,21 +657,49 @@ def draw(cv, ch, p, f, t=0.0, items=None, rim='#ffd9a0'):
         if not a[6]:
             arm(a)
     # neck + torso
-    hx = cx_top + p['hx'] + yaw * 3
+    hx = cx_top + p['hx'] + yaw * 3 + turn * 7
     hy = b['head'] + drop + p['hy'] + (p['squash'] * 10)
     neck = rrect(cx_top - 9, sh - 16, 18, 22, 7)
     shape(cv, neck, ch['skin_shade'], ink, 3.2)
-    _torso(cv, ch, b, cx_top, cx_bot, sh, hem, b['sw'], yaw)
+    _torso(cv, ch, b, cx_top, cx_bot, sh, hem, b['sw'], yaw, turn)
     # head (in front of the collar, behind the hands)
     cv.save()
     cv.rotate(p['tilt'] + p['lean'] * .6, hx, sh - 6)
     bounce = math.sin(t * 3.1) * 1.4 - p['hop'] * .12
-    draw_head(cv, ch, hx, hy, b['rx'], b['ry'], f, yaw, pitch, bounce, rim, back=bool(ch.get('_back')))
+    draw_head(cv, ch, hx, hy, b['rx'], b['ry'], f, yaw, pitch, bounce, rim, back=bool(ch.get('_back')), turn=turn)
     cv.restore()
     for a in arms:
         if a[6]:
             arm(a)
     cv.restore()
+
+def _crawl(cv, ch, p, f, b, t, rim):
+    """On hands and knees, seen from the side, head turned to the camera."""
+    ink = ch['ink']
+    d = 1 if p.get('turn', 0) >= 0 else -1
+    ph = p.get('phase', 0)
+    hip = (-d * b['sw'] * 1.25, -b['arm'] * .92 - 4)
+    sh = (d * b['sw'] * .95, -b['arm'] * 1.02 - 6)
+    def limb(root, end, mid, w, colour, hi, hand=None):
+        _tube(cv, _noodle(root, mid, end), w, colour, ink, 3.6, hi)
+        if hand == 'shoe':
+            shape(cv, oval(end[0] - d * 4, end[1], w * .72, w * .46), ch['shoes'], ink, 3.4)
+        elif hand:
+            shape(cv, oval(end[0] + d * 3, end[1], w * .66, w * .5), ch['skin'], ink, 3.4)
+    for near in (False, True):
+        k = math.sin(ph + (0 if near else math.pi))
+        up = max(0, math.cos(ph + (0 if near else math.pi))) * 9
+        dx = 0 if near else d * 10
+        dim = 0 if near else .2
+        knee = (hip[0] + d * (6 + k * 10) + dx, -7 - up)
+        limb((hip[0] + dx, hip[1]), (knee[0] - d * b['sw'] * 1.1, -8 - up * .4), knee, b['lw'], mix(ch['pants'], '#000000', dim), None, 'shoe')
+        hand = (sh[0] + d * (8 - k * 13) + dx, -6 - (max(0, -math.cos(ph + (0 if near else math.pi)))) * 10)
+        limb((sh[0] + dx, sh[1] + 4), hand, ((sh[0] + hand[0]) / 2 + dx + d * 2, (sh[1] + hand[1]) / 2), b['aw'], mix(ch['top'], '#000000', dim), None, 'hand')
+        if not near:
+            _tube(cv, _noodle((hip[0] - d * 4, hip[1]), ((hip[0] + sh[0]) / 2, min(hip[1], sh[1]) - 5), (sh[0], sh[1])),
+                  b['sw'] * 1.55, ch['top'], ink, 3.8, ch['top_hi'])
+    hx, hy = sh[0] + d * b['rx'] * .55, sh[1] - b['ry'] * .52 + math.sin(ph * 2) * 2.5
+    draw_head(cv, ch, hx, hy, b['rx'] * .94, b['ry'] * .94, f, p['yaw'] * .4, p['pitch'] - .15, -2, rim, turn=d * .42)
 
 def make(**kw):
     c = dict(BASE)

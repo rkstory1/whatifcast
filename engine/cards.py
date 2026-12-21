@@ -53,7 +53,8 @@ def counter(cv, spec, t, dur):
     """spec: (caption, from, to, suffix). A rolling number, top right."""
     cap, a, b, suf = spec
     u = ease(min(1, t / max(.5, dur * .7)))
-    n = f'{int(round(a + (b - a) * u))}{suf}'
+    v = int(round(a + (b - a) * u))
+    n = f'{v}{suf[:-1] if v == 1 and suf.endswith("s") else suf}'
     cv.save()
     pop(cv, 1660, 170, t)
     r = rrect(1450, 56, 420, 222, 38)
@@ -62,6 +63,11 @@ def counter(cv, spec, t, dur):
     text(cv, cap, 1660, 114, 38, '#9fe4ff')
     text(cv, n, 1660, 238, 112, '#ffd43b', 'ExtraBold')
     cv.restore()
+
+def emote_star(cv, x, y, r):
+    pts = [(x + math.cos(i * math.pi / 5 - math.pi / 2) * (r if i % 2 == 0 else r * .45),
+            y + math.sin(i * math.pi / 5 - math.pi / 2) * (r if i % 2 == 0 else r * .45)) for i in range(10)]
+    shape(cv, path(pts, True), '#ffd43b', INK, max(1.5, r * .16))
 
 def emote(cv, kind, x, y, k, t, seed=0):
     cv.save()
@@ -210,6 +216,9 @@ def card_clock(rn, cv, sp, shot, t, frame):
     mins = a + (b - a) * u
     cv.save()
     s = 1 + .10 * ease(t / max(.5, shot['dur']))
+    if sp.get('text'):                                   # make room under the face for the words
+        s *= .84
+        cv.translate(0, -80)
     cv.translate(W / 2, H / 2)
     cv.scale(s, s)
     k = math.exp(-(t - at) * 6) * 16 if t > at else 0
@@ -221,7 +230,7 @@ def card_clock(rn, cv, sp, shot, t, frame):
     clockface(cv, W / 2, H / 2 + 20, 390, mins, 0 if frozen else (shot['t0'] + t) / 60)
     cv.restore()
     if sp.get('text') and t > sp.get('text_at', 0):
-        big(cv, sp['text'], t - sp.get('text_at', 0), sp.get('text_y', 930))
+        big(cv, sp['text'], t - sp.get('text_at', 0), sp.get('text_y', 980))
 
 def paper(cv, x, y, w, h, t, ruled=False, seed=3):
     cv.drawPath(rrect(x + 14, y + 26, w, h, 26), fill('#000000', .35, blur=26))
@@ -263,7 +272,7 @@ def card_timeline(rn, cv, sp, shot, t, frame):
         cv.restore()
     if sp.get('stamp') and t > shot['dur'] * .55:
         e = t - shot['dur'] * .55
-        cv.save(); cv.translate(1360, 815); cv.rotate(-9)
+        cv.save(); cv.translate(sp.get('stamp_x', 930), sp.get('stamp_y', 850)); cv.rotate(-7)
         k = 1 + max(0, 1 - e / .18) * 1.2
         cv.scale(k, k)
         w = font(62, 'ExtraBold').measureText(sp['stamp'])
@@ -327,7 +336,7 @@ def card_title(rn, cv, sp, shot, t, frame):
     img = rn.sub(sp['sub'], shot, t, frame)
     cv.drawImage(img, 0, 0)
     cv.drawRect(skia.Rect.MakeWH(W, H), fill('#0a0730', min(.35, t)))
-    big(cv, sp['text'], t, sp.get('y', 540))
+    big(cv, sp['text'], t, sp.get('y', 900))
 
 def framed(cv, img, rect, radius=30, border=10, c='#ffffff'):
     r = skia.Rect.MakeXYWH(*rect)

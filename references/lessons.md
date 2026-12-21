@@ -19,3 +19,13 @@
 - Close and extreme close shots get no foreground plate, so a table edge or chair back cannot cross the face.
 - A camera shake that flips on every frame reads as flicker. Keep it near 4 shakes a second.
 - Counting cards need the singular form at 1 ("1 day").
+- Flat puppets look pasted on unless the plate lights them: tint from the plate around the figure, a shade on the
+  side away from the light, a rim light by time of day, light wrap, a cast and a contact shadow, depth of field.
+- skia-python surfaces made from a numpy array are unpremultiplied by default. Ask for premultiplied, or every
+  layered effect comes out washed out.
+- A front facing puppet in the middle of the frame, shot after shot, is what looks cheap. Turn it, move it to a
+  third, change the camera height, and give it a shoulder or a plant in front.
+- A pose held for more than a second reads as a still picture, whatever the camera does.
+- Speaker names must map to cast ids, or nobody's mouth moves and nothing else complains (now `info` warns).
+- Run sound.py after the render has finished, never beside it.
+- Camera zoom on a close up is scaled to 40%: a full punch-in pushes hair and forehead out of frame. Big jumps are scaled down too. Still check startle and shock close ups on the sheets.

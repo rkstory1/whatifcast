@@ -78,7 +78,8 @@ def segments(show, root, fr=0, to=None, length=250):
     import hashlib
     to = to or show.shots[-1]['f1']
     jobs, a = [], None
-    code = ''.join(open(os.path.join(HERE, f)).read() for f in ('frame.py', 'cards.py', 'puppet.py', 'items.py', 'draw.py', 'cam.py'))
+    code = ''.join(open(os.path.join(HERE, f)).read() for f in ('frame.py', 'scene.py', 'acting.py', 'cards.py', 'puppet.py', 'items.py', 'draw.py', 'cam.py'))
+    code += ''.join(open(os.path.join(root, f)).read() for f in ('items.py', 'cards.py') if os.path.exists(os.path.join(root, f)))
     code += open(os.path.join(root, show.pj['cast'])).read()
     group = []
     for s in show.shots:
@@ -118,30 +119,38 @@ def video(show, root, n, fr=0, to=None, out='video.mp4'):
     return dst
 
 def stills(show, root, n, only=None, cols=4, rows=6):
-    import cv2, numpy as np
+    import cv2, glob, numpy as np
     d = os.path.join(root, 'sheets')
-    os.makedirs(os.path.join(root, 'out', 'stills'), exist_ok=True)
+    sd = os.path.join(root, 'out', 'stills')
+    os.makedirs(sd, exist_ok=True)
     os.makedirs(d, exist_ok=True)
     jobs = [(s['i'], s['f0'] + int((s['f1'] - s['f0']) * .68)) for s in show.shots if only is None or s['i'] in only]
-    cells = []
     with Pool(n, initializer=_init, initargs=(root,)) as pool:
         for i, a in pool.imap(still, jobs):
-            a = cv2.cvtColor(a, cv2.COLOR_RGB2BGR)
-            cv2.imwrite(os.path.join(root, 'out', 'stills', f'{i:03d}.jpg'), a, [cv2.IMWRITE_JPEG_QUALITY, 90])
-            c = cv2.resize(a, (480, 270), interpolation=cv2.INTER_AREA)
-            s = show.shots[i]
-            lab = f'{i:03d} b{s["beat"]} {s["t0"]:.1f}s +{s["dur"]:.1f}'
-            cv2.putText(c, lab, (8, 262), cv2.FONT_HERSHEY_SIMPLEX, .5, (0, 0, 0), 4, cv2.LINE_AA)
-            cv2.putText(c, lab, (8, 262), cv2.FONT_HERSHEY_SIMPLEX, .5, (255, 255, 255), 1, cv2.LINE_AA)
-            cells.append(c)
+            cv2.imwrite(os.path.join(sd, f'{i:03d}.jpg'), cv2.cvtColor(a, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])
     per = cols * rows
-    for k in range(0, len(cells), per):
-        sheet = np.zeros((272 * rows, 484 * cols, 3), np.uint8) + 30
-        for j, c in enumerate(cells[k:k + per]):
-            y, x = (j // cols) * 272, (j % cols) * 484
-            sheet[y:y + 270, x:x + 480] = c
-        cv2.imwrite(os.path.join(d, f'contact-{k // per + 1:02d}.jpg' if only is None else 'picked.jpg'), sheet, [cv2.IMWRITE_JPEG_QUALITY, 86])
-    print(f'stills: {len(cells)} shots -> {d}')
+
+    def sheets(ids, stem):
+        for old in glob.glob(os.path.join(d, stem + '-*.jpg')):
+            os.remove(old)
+        for k in range(0, len(ids), per):
+            sheet = np.zeros((272 * rows, 484 * cols, 3), np.uint8) + 30
+            for j, i in enumerate(ids[k:k + per]):
+                c = cv2.resize(cv2.imread(os.path.join(sd, f'{i:03d}.jpg')), (480, 270), interpolation=cv2.INTER_AREA)
+                s = show.shots[i]
+                lab = f'{i:03d} b{s["beat"]} {s["t0"]:.1f}s +{s["dur"]:.1f}'
+                cv2.putText(c, lab, (8, 262), cv2.FONT_HERSHEY_SIMPLEX, .5, (0, 0, 0), 4, cv2.LINE_AA)
+                cv2.putText(c, lab, (8, 262), cv2.FONT_HERSHEY_SIMPLEX, .5, (255, 255, 255), 1, cv2.LINE_AA)
+                y, x = (j // cols) * 272, (j % cols) * 484
+                sheet[y:y + 270, x:x + 480] = c
+            cv2.imwrite(os.path.join(d, f'{stem}-{k // per + 1:02d}.jpg'), sheet, [cv2.IMWRITE_JPEG_QUALITY, 86])
+
+    if only is not None:
+        sheets([j[0] for j in jobs], 'picked')
+    everything = [s['i'] for s in show.shots]
+    if all(os.path.exists(os.path.join(sd, f'{i:03d}.jpg')) for i in everything):
+        sheets(everything, 'contact')
+    print(f'stills: {len(jobs)} shots -> {d}' + (' (picked-NN.jpg, and contact sheets refreshed if every shot has a still)' if only is not None else ''))
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
@@ -149,7 +158,7 @@ if __name__ == '__main__':
     ap.add_argument('mode', choices=['info', 'plates', 'stills', 'video', 'test'])
     ap.add_argument('range', nargs='*', type=float)
     ap.add_argument('--jobs', type=int, default=max(2, (os.cpu_count() or 8) - 3))
-    ap.add_argument('--shots')
+    ap.add_argument('--shots', help='e.g. 0-29,104 (stills only)')
     a = ap.parse_args()
     root = os.path.abspath(a.project)
     show = Show(root)
