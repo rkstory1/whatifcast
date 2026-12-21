@@ -14,3 +14,8 @@
 - A cue that is not found, or a cut shorter than 0.2 s, is printed by `render.py info`. Fix every note.
 - Spoken digits and names are often spelled differently by the transcriber; those "check:" lines are fine.
 - Never regenerate a voice unit that is already in voice/orig. It costs credits again.
+- Plate names must include a hash of the set, light and material code, or an old plate is silently reused after
+  a fix (chairs stayed across faces this way).
+- Close and extreme close shots get no foreground plate, so a table edge or chair back cannot cross the face.
+- A camera shake that flips on every frame reads as flicker. Keep it near 4 shakes a second.
+- Counting cards need the singular form at 1 ("1 day").

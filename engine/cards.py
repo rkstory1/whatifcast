@@ -213,7 +213,7 @@ def card_clock(rn, cv, sp, shot, t, frame):
     cv.translate(W / 2, H / 2)
     cv.scale(s, s)
     k = math.exp(-(t - at) * 6) * 16 if t > at else 0
-    cv.translate(math.sin(t * 70) * k - W / 2, math.cos(t * 55) * k - H / 2)
+    cv.translate(math.sin(t * 27) * k - W / 2, math.cos(t * 21) * k - H / 2)
     for bx in (-1, 1):                                    # bells
         cv.save(); cv.translate(W / 2 + bx * 310, 190); cv.rotate(bx * 32)
         shape(cv, smooth([(-120, 40), (-90, -56), (0, -86), (90, -56), (120, 40), (0, 22)]), '#ffc83d', INK, 7)
@@ -311,7 +311,8 @@ def card_counter(rn, cv, sp, shot, t, frame):
     text(cv, sp['caption'], W / 2, 250, 66, '#ffffff', 'ExtraBold', outline=INK, ow=8)
     a, b = sp.get('from_', 0), sp['to']
     u = ease(min(1, t / max(.4, shot['dur'] * .62)))
-    n = f"{int(round(a + (b - a) * u)):,}{sp.get('suffix', '')}"
+    v, suf = int(round(a + (b - a) * u)), sp.get('suffix', '')
+    n = f"{v:,}{suf[:-1] if v == 1 and suf.endswith('s') else suf}"
     cv.save()
     k = 1 + .10 * math.exp(-max(0, t - shot['dur'] * .62) * 7) * (t > shot['dur'] * .62)
     cv.translate(W / 2, 600); cv.scale(k, k); cv.translate(-W / 2, -600)

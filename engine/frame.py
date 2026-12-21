@@ -122,8 +122,8 @@ class Renderer:
             z = 1.02 + .13 * back(min(1, t / .28), 2.2) + .02 * u
         elif m == 'shake':
             z = 1.07
-            k = math.exp(-t * 3.2) * 34
-            dx, dy = math.sin(t * 61) * k, math.cos(t * 47) * k
+            k = math.exp(-t * 3.2) * 30              # about 4 shakes a second; faster reads as flicker
+            dx, dy = math.sin(t * 27) * k, math.cos(t * 21) * k
         elif m == 'still':
             z = 1.0 + .012 * u
         if sp.get('hit') is not None and t >= sp['hit']:          # a small bump on a word

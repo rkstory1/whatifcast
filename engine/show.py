@@ -36,6 +36,10 @@ def W(world, cam, *items, **o):
 def K(card, **o):
     return dict(kind='card', card=card, **o)
 
+# a change to any set, material or light renders the plates again
+SETS_SIG = hashlib.md5(b''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'blender', f), 'rb').read()
+                               for f in ('lib.py', 'sets.py', 'render.py'))).hexdigest()[:8]
+
 class Show:
     def __init__(self, root):
         self.root = os.path.abspath(root)
@@ -146,6 +150,8 @@ class Show:
         fs = spec.get('fstop', FSTOP[size])
         spec['plate'] = self.plate_name(spec, cam, spec['focus'], fs)
         spec['fstop_'] = fs
+        if size in ('close', 'xclose') and not spec.get('keep_fg'):
+            spec['fg'] = False                     # a table edge or chair back would sit across the face
         if spec.get('fg'):
             spec['fgplate'] = self.plate_name(spec, cam, spec['focus'], fs, True)
         for a in spec['actors']:
@@ -160,7 +166,7 @@ class Show:
             a['keys'] = sorted(keys)
 
     def plate_name(self, spec, cam, focus, fstop, fg=False):
-        key = json.dumps([spec['set'], spec['light'], spec['v'], cam, round(focus, 2), fstop, fg], sort_keys=True)
+        key = json.dumps([SETS_SIG, spec['set'], spec['light'], spec['v'], cam, round(focus, 2), fstop, fg], sort_keys=True)
         return f"{spec['set']}-{hashlib.md5(key.encode()).hexdigest()[:10]}.png"
 
     def world_specs(self):
