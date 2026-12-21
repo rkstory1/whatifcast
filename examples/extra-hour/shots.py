@@ -91,7 +91,7 @@ shot('statue', W(LIVF, 'mid mum -10 4', A('mum', -1.55, 1.8, 'sit_read/happy', z
 shot('practise', W(LIVF, 'mid baby 6 6', A('baby', .3, .7, 'fists/determined'), frozen=True, move='punch'))
 beat(14)
 shot(None, W(LIVF, 'full baby 0 8', A('baby', .5, .7, 'sit/laugh', walk=(-1.0, .7), wt=1.7, rot=88, rate=3.2), frozen=True, counter=('NIGHT', 1, 1, ''), move='still'))
-shot('twenty', W(KITF, 'full -1.0,.6,.6 8 8', A('baby', -.55, .5, 'sit/determined', walk=(-2.8, .6), rot=80, rate=3.0), frozen=True, counter=('NIGHT', 2, 20, '')))
+shot('twenty', W(KITF, 'full -1.0,.6,.6 8 8', A('baby', -.55, .5, 'sit_play/determined', walk=(-2.8, .6), rot=16, rate=3.0), frozen=True, counter=('NIGHT', 2, 20, '')))
 shot('fridge', W(KITF, 'mid 2.2,1.4,.7 -14 6', A('baby', 2.25, 1.45, 'cheer/happy'), frozen=True, move='punch'))
 beat(15)
 shot(None, W(LIVF, 'full baby 0 8', A('baby', .3, .7, 'sit/determined', ('stand', 'shrug/determined')), frozen=True, counter=('NIGHT', 20, 60, '')))
