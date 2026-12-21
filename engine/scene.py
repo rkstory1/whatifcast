@@ -94,14 +94,22 @@ def puppet_layer(draw_fn, box, scale, light, tint, back_img, frozen=False, warm=
                 c2.drawImage(base, 0, 0, LIN, paint(skia.BlendMode.kDstOut, 1.0, 7 * k))
                 c2.drawImage(back_img, -x0, -y0, LIN, paint(skia.BlendMode.kSrcIn))
             es.flushAndSubmit()
-            cv.drawImage(snapshot(eb), 0, 0, LIN, paint(atop, .55))
+            # only on the side the light comes from, or the figure gets a pale halo all round
+            with es as c2:
+                edge = cx + side * 75 * k
+                c2.drawRect(skia.Rect.MakeWH(w, h), skia.Paint(
+                    Shader=lin((cx, 0), (edge, 0), [col('#000000', 0), col('#000000', 1)]),
+                    BlendMode=skia.BlendMode.kDstIn))
+            es.flushAndSubmit()
+            cv.drawImage(snapshot(eb), 0, 0, LIN, paint(atop, .22))
         # rim light on the edge that faces the light
         rb, rs = layer(w, h)
         with rs as c2:
             c2.drawImage(base, 0, 0, LIN, paint(cf=flat(rim)))
-            c2.drawImage(base, -side * 6.5 * k, 5.0 * k, LIN, paint(skia.BlendMode.kDstOut))
+            c2.drawImage(base, -side * 5.0 * k, 2.0 * k, LIN, paint(skia.BlendMode.kDstOut))
         rs.flushAndSubmit()
-        cv.drawImage(snapshot(rb), 0, 0, LIN, paint(atop, rim_a, .9 * k))
+        # overlay keeps the dark outline dark, so the rim colours the figure without a light fringe outside it
+        cv.drawImage(snapshot(rb), 0, 0, LIN, paint(skia.BlendMode.kOverlay, rim_a * .8, .8 * k))
     s.flushAndSubmit()
     return snapshot(out), base
 

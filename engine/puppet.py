@@ -354,7 +354,7 @@ def draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch, turn=0.0):
     ox, oy = (yaw * .34 + turn * .42) * rx, pitch * ry * .2
     squeeze = [1 - max(0, -yaw) * .06 - max(0, yaw) * .2, 1 - max(0, yaw) * .06 - max(0, -yaw) * .2]
     if at > .05:
-        squeeze[far] *= 1 - .45 * at
+        squeeze[far] *= 1 - .30 * at
     ey = hy + ry * .04 + oy
     spread = rx * .37 * (1 - .12 * abs(yaw)) * (1 - .30 * at)
     exs = [hx + ox - spread, hx + ox + spread]
@@ -442,25 +442,23 @@ def draw_head(cv, ch, hx, hy, rx, ry, f, yaw, pitch, bounce=0.0, rim='#ffd9a0', 
         ch = dict(ch, hair_style='baby')
     _hair_back(cv, ch, hx - yaw * 5 - turn * rx * .2, hy, rx, ry)
     head = squircle(hx, hy, rx, ry, 2.45)
-    for s in (-1, 1):                                  # ears
-        if s * yaw < .35 and at < .3:
-            ex = hx + s * (rx * .99) - yaw * 8
-            shape(cv, oval(ex, hy + ry * .14, 9, 12), ch['skin'], ink, 3.4)
+    # Ears are always drawn BEHIND the head, so only the outer part shows. Front view: both. Turned: only the ear on
+    # the side that has come towards the back of the head; the other one is out of sight.
+    ears = []
+    for s in (-1, 1):
+        if at <= .12:
+            if s * yaw < .35:
+                ears.append((s, hx + s * rx * .99 - yaw * 8, hy + ry * .14, 9, 12))
+        elif s * turn < 0:
+            ears.append((s, hx + s * rx * 1.0, hy + ry * .16, 10, 13))
+    for s, ex, ey_, ew, eh in ears:
+        shape(cv, oval(ex, ey_, ew, eh), ch['skin'], ink, 3.4)
     cv.drawPath(head, stroke(ink, 7.6))
     cv.drawPath(head, fill(ch['skin'], shader=rad((hx - rx * .25, hy - ry * .35), rx * 1.75,
                                                  [mix(ch['skin'], '#ffffff', .35), ch['skin'], ch['skin_shade']], [0, .55, 1])))
-    cv.save()
-    cv.clipPath(head, doAntiAlias=True)
-    cv.drawPath(squircle(hx - 7, hy - 8, rx, ry, 2.45), stroke(rim, 1, 0))
-    edge = skia.Path()
-    edge.addPath(head)
-    cv.translate(-6, 2)
-    cv.drawPath(edge, stroke(rim, 6, .75, blur=1.6))   # warm rim light on the right edge
-    cv.restore()
-    for s in (-1, 1):                                  # inner ear line
-        if s * yaw < .35 and at < .3:
-            ex = hx + s * (rx * 1.02) - yaw * 8
-            cv.drawArc(skia.Rect.MakeXYWH(ex - 4, hy + ry * .14 - 5, 8, 10), 90 if s < 0 else -90, 150, False, stroke(ch['skin_shade'], 2.4))
+    for s, ex, ey_, ew, eh in ears:                    # inner ear line, outside the head edge
+        cv.drawArc(skia.Rect.MakeXYWH(ex + s * 3 - 4, ey_ - 5, 8, 10), 90 if s < 0 else -90, 150, False,
+                   stroke(ch['skin_shade'], 2.4))
     if back:                                           # seen from behind: hair covers the head, no face
         if ch['hair_style'] not in ('bald', 'baby'):
             cv.save()
@@ -480,11 +478,6 @@ def draw_head(cv, ch, hx, hy, rx, ry, f, yaw, pitch, bounce=0.0, rim='#ffd9a0', 
     else:
         draw_face(cv, ch, hx, hy, rx, ry, f, yaw, pitch, turn)
     _hair_front(cv, ch, hx - turn * rx * .09, hy, rx, ry, yaw + turn * .9, bounce)
-    if at >= .3 and not back:
-        near = -1 if turn > 0 else 1
-        ex = hx + near * rx * (.99 - .72 * min(1, at))          # the near ear moves towards the middle
-        shape(cv, oval(ex, hy + ry * .16, 9.5, 12.5), ch['skin'], ink, 3.2)
-        cv.drawArc(skia.Rect.MakeXYWH(ex - 4, hy + ry * .16 - 5, 8, 10), 90 if near < 0 else -90, 150, False, stroke(ch['skin_shade'], 2.6))
     if at > .6 and not back:                                    # in profile the nose breaks the outline
         d = 1 if turn > 0 else -1
         ny = hy + ry * .30 + pitch * ry * .2

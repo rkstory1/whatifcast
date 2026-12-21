@@ -26,8 +26,8 @@ def main(root, hero=None):
     hero = hero or ('you' if 'you' in cast else next(iter(cast)))
     out = os.path.join(root, 'sheets'); os.makedirs(out, exist_ok=True)
     s, cv = page('Turnaround')
-    for i, (lab, kw) in enumerate((('front', {}), ('three quarter left', {'yaw': -.6}), ('three quarter right', {'yaw': .6}),
-                                   ('looking down', {'pitch': .6}), ('looking up', {'pitch': -.6}), ('back', {'back': 1}))):
+    for i, (lab, kw) in enumerate((('front', {}), ('three quarter left', {'turn': -.5}), ('three quarter right', {'turn': .5}),
+                                   ('profile left', {'turn': -.95}), ('profile right', {'turn': .95}), ('back', {'back': 1}))):
         put(cv, cast[hero], 190 + i * 308, 820, 2.3, P.pose('idle', **kw), P.face('smile'), lab)
     s.makeImageSnapshot().save(os.path.join(out, 'turnaround.png'), skia.kPNG)
     s, cv = page('Expressions')

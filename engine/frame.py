@@ -40,7 +40,8 @@ class Renderer:
         v = 1 - .30 * np.clip((x * x * .75 + y * y) - .45, 0, 1.3)
         self.vig = cv2.merge([(v * 255).astype(np.uint8)] * 3)
         t = np.arange(256) / 255
-        s = t + .40 * t * (1 - t) * (t - .5) * 4                       # S curve: luma contrast near .235 on the demo
+        s = t + .46 * t * (1 - t) * (t - .5) * 4                       # S curve plus a small stretch: luma
+        s = (s - .5) * 1.07 + .478                                     # contrast about .225 on the demo
         self.lut = np.clip(s * 255 + .5, 0, 255).astype(np.uint8)
 
     @lru_cache(maxsize=24)
@@ -80,7 +81,7 @@ class Renderer:
     def grade(self, a, shot, t):
         sp = shot['spec']
         gray = cv2.cvtColor(cv2.cvtColor(a, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
-        sat = 1.07 if sp.get('light') not in ('night', 'frozen') else 1.08
+        sat = .92 if sp.get('light') not in ('night', 'frozen') else .96
         a = cv2.addWeighted(a, sat, gray, 1 - sat, 0)
         small = cv2.resize(a, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
         glow = cv2.GaussianBlur(cv2.subtract(small, (205, 205, 205, 0)), (0, 0), 5)
@@ -330,8 +331,10 @@ class Renderer:
         hop = a.get('jump')
         if hop and not frozen:
             p['hop'] += abs(math.sin(t * hop[1] * math.pi)) * hop[0]
-        if sp.get('size') in ('close', 'xclose'):      # a big jump would carry the face out of a close up
+        if sp.get('size') in ('close', 'xclose'):      # jumps and stretches would push the forehead out of a close up
             p['hop'] *= .2
+            p['squash'] = max(p['squash'], -.012)
+            p['hy'] = max(p['hy'], -3.0)
         return p, f, x, y, zz, frozen, (0 if frozen else T), effects
 
     def actor(self, cv, sp, shot, a, t, frame, move, info):
@@ -348,6 +351,13 @@ class Renderer:
         k = (foot[1] - top[1]) / hu * zm
         u = piv[0] + dx + (foot[0] - piv[0]) * zm
         v = piv[1] + dy + (foot[1] - piv[1]) * zm
+        if sp.get('size') in ('close', 'xclose') and not p['crawl']:
+            # keep the forehead and hair in frame, as long as the mouth stays on screen
+            body = P.BODY[ch.get('kind', 'child')]
+            drop = max(0, min(1, p['sit'])) * (-body['hip'] * .42)
+            centre = v + (body['head'] + drop - p['hop']) * k
+            crown = centre - body['ry'] * 1.22 * k
+            v += max(0, min(18 - crown, 1000 - (centre + body['ry'] * .62 * k)))
         wide = 300 if abs(a.get('rot', 0)) > 20 or a.get('gags') or p['crawl'] else 185
         x0, x1 = max(-60, int(u - wide * k)), min(W + 60, int(u + wide * k))
         y0, y1 = max(-60, int(v - (hu + 190) * k)), min(H + 60, int(v + (90 if wide > 200 else 45) * k))

@@ -29,3 +29,9 @@
 - Speaker names must map to cast ids, or nobody's mouth moves and nothing else complains (now `info` warns).
 - Run sound.py after the render has finished, never beside it.
 - Camera zoom on a close up is scaled to 40%: a full punch-in pushes hair and forehead out of frame. Big jumps are scaled down too. Still check startle and shock close ups on the sheets.
+- Ears go BEHIND the head, always. Turned heads show only the ear on the side that moved towards the back. An ear
+  painted on top of the face reads as a monocle. Check `sheets/turnaround.png` (real turns and profiles) after any
+  head change, then about 30 full size stills, before a full render. Contact sheets are too small to show this.
+- Rim light: one side only, overlay blend so the dark outline stays dark. A wrap on every edge or a bright rim over
+  the outline makes puppets look like cut out stickers.
+- Measure luma contrast and saturation on the stills after any light or grade change (reference 0.23, 0.45 to 0.50).
