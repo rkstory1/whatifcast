@@ -1,0 +1,1342 @@
+{
+ "beats": [
+  {
+   "n": 0,
+   "sec": 1,
+   "who": "NAR",
+   "text": "[excited] A hospital. One minute before midnight. You have been alive for exactly four minutes.",
+   "plain": "A hospital. One minute before midnight. You have been alive for exactly four minutes."
+  },
+  {
+   "n": 1,
+   "sec": 1,
+   "who": "NAR",
+   "text": "Your mum is crying happy tears. The nurse is yawning. Everything is completely normal.",
+   "plain": "Your mum is crying happy tears. The nurse is yawning. Everything is completely normal."
+  },
+  {
+   "n": 2,
+   "sec": 1,
+   "who": "NAR",
+   "text": "Then the clock reaches twelve.",
+   "plain": "Then the clock reaches twelve."
+  },
+  {
+   "n": 3,
+   "sec": 1,
+   "who": "NAR",
+   "text": "[whispers] And the nurse... stops. Right in the middle of her yawn.",
+   "plain": "And the nurse... stops. Right in the middle of her yawn."
+  },
+  {
+   "n": 4,
+   "sec": 1,
+   "who": "NAR",
+   "text": "Your mum's tear hangs in the air, halfway down her cheek.",
+   "plain": "Your mum's tear hangs in the air, halfway down her cheek."
+  },
+  {
+   "n": 5,
+   "sec": 1,
+   "who": "NAR",
+   "text": "In the whole world, only one thing is still moving.",
+   "plain": "In the whole world, only one thing is still moving."
+  },
+  {
+   "n": 6,
+   "sec": 1,
+   "who": "NAR",
+   "text": "A very small, very confused baby.",
+   "plain": "A very small, very confused baby."
+  },
+  {
+   "n": 7,
+   "sec": 1,
+   "who": "NAR",
+   "text": "For one full hour, you kick, you drool, and you stare at a frozen nurse.",
+   "plain": "For one full hour, you kick, you drool, and you stare at a frozen nurse."
+  },
+  {
+   "n": 8,
+   "sec": 1,
+   "who": "NAR",
+   "text": "Then the clock goes tick, and everybody carries on as if nothing happened.",
+   "plain": "Then the clock goes tick, and everybody carries on as if nothing happened."
+  },
+  {
+   "n": 9,
+   "sec": 1,
+   "who": "NAR",
+   "text": "Nobody notices a thing. Except that you are now one hour older than you should be.",
+   "plain": "Nobody notices a thing. Except that you are now one hour older than you should be."
+  },
+  {
+   "n": 10,
+   "sec": 1,
+   "who": "NAR",
+   "text": "And this is going to happen again. Every. Single. Night.",
+   "plain": "And this is going to happen again. Every. Single. Night."
+  },
+  {
+   "n": 11,
+   "sec": 1,
+   "who": "NAR",
+   "text": "[excited] What if the whole world froze for one hour every night... but not you?",
+   "plain": "What if the whole world froze for one hour every night... but not you?"
+  },
+  {
+   "n": 12,
+   "sec": 2,
+   "who": "NAR",
+   "text": "You are eight months old, and you already have a secret advantage.",
+   "plain": "You are eight months old, and you already have a secret advantage."
+  },
+  {
+   "n": 13,
+   "sec": 2,
+   "who": "NAR",
+   "text": "While the whole house is a statue, you practise.",
+   "plain": "While the whole house is a statue, you practise."
+  },
+  {
+   "n": 14,
+   "sec": 2,
+   "who": "NAR",
+   "text": "Night one, you roll over. Night twenty, you crawl all the way to the fridge.",
+   "plain": "Night one, you roll over. Night twenty, you crawl all the way to the fridge."
+  },
+  {
+   "n": 15,
+   "sec": 2,
+   "who": "NAR",
+   "text": "Night sixty, you stand up, grab the table, and fall on your bottom three hundred times.",
+   "plain": "Night sixty, you stand up, grab the table, and fall on your bottom three hundred times."
+  },
+  {
+   "n": 16,
+   "sec": 2,
+   "who": "NAR",
+   "text": "Nobody sees a single fall.",
+   "plain": "Nobody sees a single fall."
+  },
+  {
+   "n": 17,
+   "sec": 2,
+   "who": "NAR",
+   "text": "So one morning, in front of your mum, you simply stand up and walk into the kitchen.",
+   "plain": "So one morning, in front of your mum, you simply stand up and walk into the kitchen."
+  },
+  {
+   "n": 18,
+   "sec": 2,
+   "who": "MUM",
+   "text": "[excited] He's walking! Oh my goodness, he is actually walking!",
+   "plain": "He's walking! Oh my goodness, he is actually walking!"
+  },
+  {
+   "n": 19,
+   "sec": 2,
+   "who": "NAR",
+   "text": "She films it. She sends it to every person she has ever met.",
+   "plain": "She films it. She sends it to every person she has ever met."
+  },
+  {
+   "n": 20,
+   "sec": 2,
+   "who": "NAR",
+   "text": "[laughs] And honestly? You looked a little bit smug.",
+   "plain": "And honestly? You looked a little bit smug."
+  },
+  {
+   "n": 21,
+   "sec": 3,
+   "who": "NAR",
+   "text": "By four, you know the frozen hour better than your own bedroom.",
+   "plain": "By four, you know the frozen hour better than your own bedroom."
+  },
+  {
+   "n": 22,
+   "sec": 3,
+   "who": "NAR",
+   "text": "The rules are simple. Anything you touch starts moving. Let go, and it stops, right where it is.",
+   "plain": "The rules are simple. Anything you touch starts moving. Let go, and it stops, right where it is."
+  },
+  {
+   "n": 23,
+   "sec": 3,
+   "who": "NAR",
+   "text": "Which means you can build a tower of spoons in the middle of the air.",
+   "plain": "Which means you can build a tower of spoons in the middle of the air."
+  },
+  {
+   "n": 24,
+   "sec": 3,
+   "who": "NAR",
+   "text": "You can also take one biscuit from every packet in the house, and put every packet back exactly.",
+   "plain": "You can also take one biscuit from every packet in the house, and put every packet back exactly."
+  },
+  {
+   "n": 25,
+   "sec": 3,
+   "who": "NAR",
+   "text": "This is the great biscuit crime of your childhood. Nobody is ever arrested.",
+   "plain": "This is the great biscuit crime of your childhood. Nobody is ever arrested."
+  },
+  {
+   "n": 26,
+   "sec": 3,
+   "who": "NAR",
+   "text": "Then your little sister is born. Her name is Juno.",
+   "plain": "Then your little sister is born. Her name is Juno."
+  },
+  {
+   "n": 27,
+   "sec": 3,
+   "who": "NAR",
+   "text": "At midnight, you gently poke her tiny nose. She does not move.",
+   "plain": "At midnight, you gently poke her tiny nose. She does not move."
+  },
+  {
+   "n": 28,
+   "sec": 3,
+   "who": "NAR",
+   "text": "Even Juno belongs to the statue world. You are still completely alone.",
+   "plain": "Even Juno belongs to the statue world. You are still completely alone."
+  },
+  {
+   "n": 29,
+   "sec": 4,
+   "who": "NAR",
+   "text": "Age six. Your mum works two jobs now. Early at the bakery, late at the laundry.",
+   "plain": "Age six. Your mum works two jobs now. Early at the bakery, late at the laundry."
+  },
+  {
+   "n": 30,
+   "sec": 4,
+   "who": "NAR",
+   "text": "Most nights she falls asleep on the sofa with her shoes still on.",
+   "plain": "Most nights she falls asleep on the sofa with her shoes still on."
+  },
+  {
+   "n": 31,
+   "sec": 4,
+   "who": "NAR",
+   "text": "So at midnight, you take them off for her. That takes four minutes. You have fifty six left.",
+   "plain": "So at midnight, you take them off for her. That takes four minutes. You have fifty six left."
+  },
+  {
+   "n": 32,
+   "sec": 4,
+   "who": "NAR",
+   "text": "You learn to tie laces. Then knots. Then sailor knots.",
+   "plain": "You learn to tie laces. Then knots. Then sailor knots."
+  },
+  {
+   "n": 33,
+   "sec": 4,
+   "who": "NAR",
+   "text": "Then you accidentally tie the neighbour's gate shut.",
+   "plain": "Then you accidentally tie the neighbour's gate shut."
+  },
+  {
+   "n": 34,
+   "sec": 4,
+   "who": "BRAM",
+   "text": "[angry] Who on earth tied my gate?!",
+   "plain": "Who on earth tied my gate?!"
+  },
+  {
+   "n": 35,
+   "sec": 4,
+   "who": "NAR",
+   "text": "That is Mister Bramble. He lives next door, he hates noise, and he never forgets anything. Remember him.",
+   "plain": "That is Mister Bramble. He lives next door, he hates noise, and he never forgets anything. Remember him."
+  },
+  {
+   "n": 36,
+   "sec": 5,
+   "who": "NAR",
+   "text": "Age eight, you discover the school music room.",
+   "plain": "Age eight, you discover the school music room."
+  },
+  {
+   "n": 37,
+   "sec": 5,
+   "who": "NAR",
+   "text": "One hour a night. Three hundred and sixty five nights a year.",
+   "plain": "One hour a night. Three hundred and sixty five nights a year."
+  },
+  {
+   "n": 38,
+   "sec": 5,
+   "who": "NAR",
+   "text": "That is fifteen extra days, every single year, with nothing to do but practise.",
+   "plain": "That is fifteen extra days, every single year, with nothing to do but practise."
+  },
+  {
+   "n": 39,
+   "sec": 5,
+   "who": "NAR",
+   "text": "At first, the piano sounds like a cat falling down the stairs.",
+   "plain": "At first, the piano sounds like a cat falling down the stairs."
+  },
+  {
+   "n": 40,
+   "sec": 5,
+   "who": "NAR",
+   "text": "Six months later, it sounds like music.",
+   "plain": "Six months later, it sounds like music."
+  },
+  {
+   "n": 41,
+   "sec": 5,
+   "who": "NAR",
+   "text": "So at the school concert, you sit down, you crack your fingers, and you play.",
+   "plain": "So at the school concert, you sit down, you crack your fingers, and you play."
+  },
+  {
+   "n": 42,
+   "sec": 5,
+   "who": "NAR",
+   "text": "Your teacher, Miss Reed, forgets to breathe.",
+   "plain": "Your teacher, Miss Reed, forgets to breathe."
+  },
+  {
+   "n": 43,
+   "sec": 5,
+   "who": "JUNO",
+   "text": "[excited] That's my brother! That is MY brother!",
+   "plain": "That's my brother! That is MY brother!"
+  },
+  {
+   "n": 44,
+   "sec": 5,
+   "who": "NAR",
+   "text": "[whispers] Psst. You. Yes, you, watching this. Check the clock on your screen. Still moving? Lucky you.",
+   "plain": "Psst. You. Yes, you, watching this. Check the clock on your screen. Still moving? Lucky you."
+  },
+  {
+   "n": 45,
+   "sec": 6,
+   "who": "NAR",
+   "text": "At ten, you have had more than two whole months of secret time.",
+   "plain": "At ten, you have had more than two whole months of secret time."
+  },
+  {
+   "n": 46,
+   "sec": 6,
+   "who": "NAR",
+   "text": "You can juggle five oranges, draw a horse that actually looks like a horse, and do maths for fun.",
+   "plain": "You can juggle five oranges, draw a horse that actually looks like a horse, and do maths for fun."
+  },
+  {
+   "n": 47,
+   "sec": 6,
+   "who": "NAR",
+   "text": "Your classmate Dex finds all of this extremely suspicious.",
+   "plain": "Your classmate Dex finds all of this extremely suspicious."
+  },
+  {
+   "n": 48,
+   "sec": 6,
+   "who": "NAR",
+   "text": "Dex studies for hours. You study once, at midnight, for as long as you like.",
+   "plain": "Dex studies for hours. You study once, at midnight, for as long as you like."
+  },
+  {
+   "n": 49,
+   "sec": 6,
+   "who": "NAR",
+   "text": "He asks how you do it. You tell him you just sleep really well.",
+   "plain": "He asks how you do it. You tell him you just sleep really well."
+  },
+  {
+   "n": 50,
+   "sec": 6,
+   "who": "NAR",
+   "text": "It is the biggest lie you have ever told.",
+   "plain": "It is the biggest lie you have ever told."
+  },
+  {
+   "n": 51,
+   "sec": 7,
+   "who": "NAR",
+   "text": "Age twelve. You are bored of being good at things. You want to be useful.",
+   "plain": "Age twelve. You are bored of being good at things. You want to be useful."
+  },
+  {
+   "n": 52,
+   "sec": 7,
+   "who": "NAR",
+   "text": "At midnight, a flower pot is falling from a balcony, directly above the mayor's head.",
+   "plain": "At midnight, a flower pot is falling from a balcony, directly above the mayor's head."
+  },
+  {
+   "n": 53,
+   "sec": 7,
+   "who": "NAR",
+   "text": "You climb up and move it, one metre to the left.",
+   "plain": "You climb up and move it, one metre to the left."
+  },
+  {
+   "n": 54,
+   "sec": 7,
+   "who": "NAR",
+   "text": "Old Mrs. Mayfield is about to step into a giant puddle. Not anymore.",
+   "plain": "Old Mrs. Mayfield is about to step into a giant puddle. Not anymore."
+  },
+  {
+   "n": 55,
+   "sec": 7,
+   "who": "NAR",
+   "text": "A kite has been stuck in the old oak since spring. Now it is waiting on its owner's doorstep.",
+   "plain": "A kite has been stuck in the old oak since spring. Now it is waiting on its owner's doorstep."
+  },
+  {
+   "n": 56,
+   "sec": 7,
+   "who": "NAR",
+   "text": "Broken fences get mended. Dry gardens get watered. Lost keys turn up on pillows.",
+   "plain": "Broken fences get mended. Dry gardens get watered. Lost keys turn up on pillows."
+  },
+  {
+   "n": 57,
+   "sec": 7,
+   "who": "NAR",
+   "text": "[excited] And the town starts talking.",
+   "plain": "And the town starts talking."
+  },
+  {
+   "n": 58,
+   "sec": 7,
+   "who": "NAR",
+   "text": "The evening news calls you the Midnight Angel.",
+   "plain": "The evening news calls you the Midnight Angel."
+  },
+  {
+   "n": 59,
+   "sec": 7,
+   "who": "NAR",
+   "text": "The mayor offers a reward to anyone who can find you.",
+   "plain": "The mayor offers a reward to anyone who can find you."
+  },
+  {
+   "n": 60,
+   "sec": 7,
+   "who": "NAR",
+   "text": "Only one man does not believe in angels.",
+   "plain": "Only one man does not believe in angels."
+  },
+  {
+   "n": 61,
+   "sec": 7,
+   "who": "BRAM",
+   "text": "[grumpy] Angels don't leave muddy footprints.",
+   "plain": "Angels don't leave muddy footprints."
+  },
+  {
+   "n": 62,
+   "sec": 7,
+   "who": "NAR",
+   "text": "Mister Bramble buys eleven cameras.",
+   "plain": "Mister Bramble buys eleven cameras."
+  },
+  {
+   "n": 63,
+   "sec": 7,
+   "who": "NAR",
+   "text": "He puts them in his garden, on his porch, and, for some reason, inside a teapot.",
+   "plain": "He puts them in his garden, on his porch, and, for some reason, inside a teapot."
+  },
+  {
+   "n": 64,
+   "sec": 7,
+   "who": "NAR",
+   "text": "At midnight, of course, every single camera freezes too.",
+   "plain": "At midnight, of course, every single camera freezes too."
+  },
+  {
+   "n": 65,
+   "sec": 7,
+   "who": "NAR",
+   "text": "There is just one problem.",
+   "plain": "There is just one problem."
+  },
+  {
+   "n": 66,
+   "sec": 7,
+   "who": "NAR",
+   "text": "One picture shows an empty garden. The very next picture shows you, holding a watering can.",
+   "plain": "One picture shows an empty garden. The very next picture shows you, holding a watering can."
+  },
+  {
+   "n": 67,
+   "sec": 7,
+   "who": "BRAM",
+   "text": "[whispers] Got you.",
+   "plain": "Got you."
+  },
+  {
+   "n": 68,
+   "sec": 8,
+   "who": "NAR",
+   "text": "Next morning, Mister Bramble is waiting at your door with the photo.",
+   "plain": "Next morning, Mister Bramble is waiting at your door with the photo."
+  },
+  {
+   "n": 69,
+   "sec": 8,
+   "who": "NAR",
+   "text": "You could run. You could lie. Instead, you wait.",
+   "plain": "You could run. You could lie. Instead, you wait."
+  },
+  {
+   "n": 70,
+   "sec": 8,
+   "who": "NAR",
+   "text": "At midnight, you walk into his house, swap the photo for a picture of a very large hedgehog, and go home.",
+   "plain": "At midnight, you walk into his house, swap the photo for a picture of a very large hedgehog, and go home."
+  },
+  {
+   "n": 71,
+   "sec": 8,
+   "who": "NAR",
+   "text": "That afternoon, Mister Bramble proudly shows the whole town his proof.",
+   "plain": "That afternoon, Mister Bramble proudly shows the whole town his proof."
+  },
+  {
+   "n": 72,
+   "sec": 8,
+   "who": "BRAM",
+   "text": "[excited] Behold! The Midnight Angel!",
+   "plain": "Behold! The Midnight Angel!"
+  },
+  {
+   "n": 73,
+   "sec": 8,
+   "who": "NAR",
+   "text": "It is a hedgehog. It is a magnificent hedgehog.",
+   "plain": "It is a hedgehog. It is a magnificent hedgehog."
+  },
+  {
+   "n": 74,
+   "sec": 8,
+   "who": "NAR",
+   "text": "Nobody looks at him the same way again. You laugh for a week. He does not laugh at all.",
+   "plain": "Nobody looks at him the same way again. You laugh for a week. He does not laugh at all."
+  },
+  {
+   "n": 75,
+   "sec": 9,
+   "who": "NAR",
+   "text": "By fourteen, you use the hour for one thing only. Winning.",
+   "plain": "By fourteen, you use the hour for one thing only. Winning."
+  },
+  {
+   "n": 76,
+   "sec": 9,
+   "who": "NAR",
+   "text": "Chess champion. Spelling champion. Winner of the village race, which you have been running every night since January.",
+   "plain": "Chess champion. Spelling champion. Winner of the village race, which you have been running every night since January."
+  },
+  {
+   "n": 77,
+   "sec": 9,
+   "who": "NAR",
+   "text": "There is a trophy shelf. Then a second trophy shelf. Then somebody gives you a trophy for your shelves.",
+   "plain": "There is a trophy shelf. Then a second trophy shelf. Then somebody gives you a trophy for your shelves."
+  },
+  {
+   "n": 78,
+   "sec": 9,
+   "who": "NAR",
+   "text": "Everybody claps. Your mum claps loudest, even though she came straight from a night shift.",
+   "plain": "Everybody claps. Your mum claps loudest, even though she came straight from a night shift."
+  },
+  {
+   "n": 79,
+   "sec": 9,
+   "who": "NAR",
+   "text": "And slowly, you notice that real days feel... slow.",
+   "plain": "And slowly, you notice that real days feel... slow."
+  },
+  {
+   "n": 80,
+   "sec": 9,
+   "who": "NAR",
+   "text": "Why chat at dinner, when you can finish homework at midnight?",
+   "plain": "Why chat at dinner, when you can finish homework at midnight?"
+  },
+  {
+   "n": 81,
+   "sec": 9,
+   "who": "NAR",
+   "text": "Why listen to Juno's story about a snail, when she takes nine whole minutes to even reach the snail?",
+   "plain": "Why listen to Juno's story about a snail, when she takes nine whole minutes to even reach the snail?"
+  },
+  {
+   "n": 82,
+   "sec": 9,
+   "who": "JUNO",
+   "text": "[annoyed] Are you even listening to me?",
+   "plain": "Are you even listening to me?"
+  },
+  {
+   "n": 83,
+   "sec": 9,
+   "who": "NAR",
+   "text": "You say yes. You are not.",
+   "plain": "You say yes. You are not."
+  },
+  {
+   "n": 84,
+   "sec": 9,
+   "who": "NAR",
+   "text": "For her tenth birthday, Juno asks for just one thing. To build a kite with you, on Saturday.",
+   "plain": "For her tenth birthday, Juno asks for just one thing. To build a kite with you, on Saturday."
+  },
+  {
+   "n": 85,
+   "sec": 9,
+   "who": "NAR",
+   "text": "So you build it for her at midnight, alone. It is perfect. It even has a ribbon tail.",
+   "plain": "So you build it for her at midnight, alone. It is perfect. It even has a ribbon tail."
+  },
+  {
+   "n": 86,
+   "sec": 9,
+   "who": "NAR",
+   "text": "Saturday morning, she finds it on her bed.",
+   "plain": "Saturday morning, she finds it on her bed."
+  },
+  {
+   "n": 87,
+   "sec": 9,
+   "who": "NAR",
+   "text": "She looks at it for a very long time.",
+   "plain": "She looks at it for a very long time."
+  },
+  {
+   "n": 88,
+   "sec": 9,
+   "who": "JUNO",
+   "text": "[sad] But... I wanted to make it with you.",
+   "plain": "But... I wanted to make it with you."
+  },
+  {
+   "n": 89,
+   "sec": 9,
+   "who": "NAR",
+   "text": "[sighs] That one, you cannot fix at midnight. Because at midnight, she cannot hear you.",
+   "plain": "That one, you cannot fix at midnight. Because at midnight, she cannot hear you."
+  },
+  {
+   "n": 90,
+   "sec": 10,
+   "who": "NAR",
+   "text": "You start to feel it. Everyone else has lived fifteen years.",
+   "plain": "You start to feel it. Everyone else has lived fifteen years."
+  },
+  {
+   "n": 91,
+   "sec": 10,
+   "who": "NAR",
+   "text": "You have lived fifteen years, plus two hundred and twenty eight extra days, completely alone.",
+   "plain": "You have lived fifteen years, plus two hundred and twenty eight extra days, completely alone."
+  },
+  {
+   "n": 92,
+   "sec": 10,
+   "who": "NAR",
+   "text": "Two hundred and twenty eight days of silence. Frozen rain. Frozen dogs. Frozen faces that never smile back.",
+   "plain": "Two hundred and twenty eight days of silence. Frozen rain. Frozen dogs. Frozen faces that never smile back."
+  },
+  {
+   "n": 93,
+   "sec": 10,
+   "who": "NAR",
+   "text": "One evening, your mum looks at you across the table.",
+   "plain": "One evening, your mum looks at you across the table."
+  },
+  {
+   "n": 94,
+   "sec": 10,
+   "who": "MUM",
+   "text": "[softly] Where did my little boy go?",
+   "plain": "Where did my little boy go?"
+  },
+  {
+   "n": 95,
+   "sec": 10,
+   "who": "NAR",
+   "text": "That night, you do not practise anything at all.",
+   "plain": "That night, you do not practise anything at all."
+  },
+  {
+   "n": 96,
+   "sec": 11,
+   "who": "NAR",
+   "text": "At midnight, you climb the old clock tower in the middle of the village.",
+   "plain": "At midnight, you climb the old clock tower in the middle of the village."
+  },
+  {
+   "n": 97,
+   "sec": 11,
+   "who": "NAR",
+   "text": "Nobody has been up here in years. Except that somebody has.",
+   "plain": "Nobody has been up here in years. Except that somebody has."
+  },
+  {
+   "n": 98,
+   "sec": 11,
+   "who": "NAR",
+   "text": "There is a chair. A cold cup of tea. And a notebook, covered in dust.",
+   "plain": "There is a chair. A cold cup of tea. And a notebook, covered in dust."
+  },
+  {
+   "n": 99,
+   "sec": 11,
+   "who": "NAR",
+   "text": "The first page says: If you are reading this, the hour found you too.",
+   "plain": "The first page says: If you are reading this, the hour found you too."
+  },
+  {
+   "n": 100,
+   "sec": 11,
+   "who": "NAR",
+   "text": "The woman who wrote it kept the hour for forty one years.",
+   "plain": "The woman who wrote it kept the hour for forty one years."
+  },
+  {
+   "n": 101,
+   "sec": 11,
+   "who": "NAR",
+   "text": "She learned eleven languages. She painted six hundred paintings. She won every game of chess she ever played.",
+   "plain": "She learned eleven languages. She painted six hundred paintings. She won every game of chess she ever played."
+  },
+  {
+   "n": 102,
+   "sec": 11,
+   "who": "NAR",
+   "text": "And on the very last page, in very small writing, she wrote:",
+   "plain": "And on the very last page, in very small writing, she wrote:"
+  },
+  {
+   "n": 103,
+   "sec": 11,
+   "who": "NAR",
+   "text": "[softly] I cannot remember my daughter's sixth birthday. I was too busy getting good.",
+   "plain": "I cannot remember my daughter's sixth birthday. I was too busy getting good."
+  },
+  {
+   "n": 104,
+   "sec": 11,
+   "who": "NAR",
+   "text": "Under it, there is a drawing of the great clock, and one more line.",
+   "plain": "Under it, there is a drawing of the great clock, and one more line."
+  },
+  {
+   "n": 105,
+   "sec": 11,
+   "who": "NAR",
+   "text": "To give the hour away, stand behind the hands, say a name, and turn the minute hand back, once.",
+   "plain": "To give the hour away, stand behind the hands, say a name, and turn the minute hand back, once."
+  },
+  {
+   "n": 106,
+   "sec": 11,
+   "who": "NAR",
+   "text": "And you have exactly one hour to decide who gets it. Convenient.",
+   "plain": "And you have exactly one hour to decide who gets it. Convenient."
+  },
+  {
+   "n": 107,
+   "sec": 11,
+   "who": "NAR",
+   "text": "Mister Bramble? He would only use it to hunt hedgehogs.",
+   "plain": "Mister Bramble? He would only use it to hunt hedgehogs."
+  },
+  {
+   "n": 108,
+   "sec": 11,
+   "who": "NAR",
+   "text": "The mayor? Absolutely not.",
+   "plain": "The mayor? Absolutely not."
+  },
+  {
+   "n": 109,
+   "sec": 11,
+   "who": "NAR",
+   "text": "Dex? Dex would finally finish his homework. Tempting.",
+   "plain": "Dex? Dex would finally finish his homework. Tempting."
+  },
+  {
+   "n": 110,
+   "sec": 11,
+   "who": "NAR",
+   "text": "Then you think about the sofa. The shoes. The two jobs.",
+   "plain": "Then you think about the sofa. The shoes. The two jobs."
+  },
+  {
+   "n": 111,
+   "sec": 11,
+   "who": "NAR",
+   "text": "Somebody who has not had one quiet hour to herself in ten years.",
+   "plain": "Somebody who has not had one quiet hour to herself in ten years."
+  },
+  {
+   "n": 112,
+   "sec": 11,
+   "who": "NAR",
+   "text": "You put both hands on the great minute hand, which is taller than you are, and you push.",
+   "plain": "You put both hands on the great minute hand, which is taller than you are, and you push."
+  },
+  {
+   "n": 113,
+   "sec": 11,
+   "who": "NAR",
+   "text": "[softly] And you say: Mum.",
+   "plain": "And you say: Mum."
+  },
+  {
+   "n": 114,
+   "sec": 12,
+   "who": "NAR",
+   "text": "The next night, the clock strikes twelve, and you do not notice.",
+   "plain": "The next night, the clock strikes twelve, and you do not notice."
+  },
+  {
+   "n": 115,
+   "sec": 12,
+   "who": "NAR",
+   "text": "Because for the first time in your entire life, you are asleep.",
+   "plain": "Because for the first time in your entire life, you are asleep."
+  },
+  {
+   "n": 116,
+   "sec": 12,
+   "who": "NAR",
+   "text": "In the morning, something smells strange. It smells like pancakes.",
+   "plain": "In the morning, something smells strange. It smells like pancakes."
+  },
+  {
+   "n": 117,
+   "sec": 12,
+   "who": "NAR",
+   "text": "Your mum is in the kitchen. She is humming. Humming!",
+   "plain": "Your mum is in the kitchen. She is humming. Humming!"
+  },
+  {
+   "n": 118,
+   "sec": 12,
+   "who": "NAR",
+   "text": "On the table there is a painting, still wet. You did not even know she could paint.",
+   "plain": "On the table there is a painting, still wet. You did not even know she could paint."
+  },
+  {
+   "n": 119,
+   "sec": 12,
+   "who": "MUM",
+   "text": "[happy] I had the strangest dream. Everything stopped. And I had one whole hour, just for me.",
+   "plain": "I had the strangest dream. Everything stopped. And I had one whole hour, just for me."
+  },
+  {
+   "n": 120,
+   "sec": 12,
+   "who": "NAR",
+   "text": "She looks ten years younger.",
+   "plain": "She looks ten years younger."
+  },
+  {
+   "n": 121,
+   "sec": 12,
+   "who": "NAR",
+   "text": "You sit down. Nothing is frozen. Nothing is perfect. The pancakes are a little bit burnt.",
+   "plain": "You sit down. Nothing is frozen. Nothing is perfect. The pancakes are a little bit burnt."
+  },
+  {
+   "n": 122,
+   "sec": 12,
+   "who": "NAR",
+   "text": "And Juno starts her story about the snail.",
+   "plain": "And Juno starts her story about the snail."
+  },
+  {
+   "n": 123,
+   "sec": 12,
+   "who": "NAR",
+   "text": "It takes eleven minutes. You listen to every single one.",
+   "plain": "It takes eleven minutes. You listen to every single one."
+  },
+  {
+   "n": 124,
+   "sec": 12,
+   "who": "JUNO",
+   "text": "[curious] So... Saturday. Kite?",
+   "plain": "So... Saturday. Kite?"
+  },
+  {
+   "n": 125,
+   "sec": 12,
+   "who": "NAR",
+   "text": "Saturday. Kite. All day. Badly, and together.",
+   "plain": "Saturday. Kite. All day. Badly, and together."
+  },
+  {
+   "n": 126,
+   "sec": 12,
+   "who": "NAR",
+   "text": "The string tangles. The tail falls off. It flies for exactly nine seconds.",
+   "plain": "The string tangles. The tail falls off. It flies for exactly nine seconds."
+  },
+  {
+   "n": 127,
+   "sec": 12,
+   "who": "NAR",
+   "text": "[happy] And it is the best thing you have ever made.",
+   "plain": "And it is the best thing you have ever made."
+  },
+  {
+   "n": 128,
+   "sec": 12,
+   "who": "NAR",
+   "text": "Turns out, the extra hour was never the one at midnight.",
+   "plain": "Turns out, the extra hour was never the one at midnight."
+  },
+  {
+   "n": 129,
+   "sec": 12,
+   "who": "NAR",
+   "text": "It was any hour you actually spent with them.",
+   "plain": "It was any hour you actually spent with them."
+  },
+  {
+   "n": 130,
+   "sec": 13,
+   "who": "NAR",
+   "text": "[whispers] That night, at twelve o'clock exactly, a small voice comes from the room next door.",
+   "plain": "That night, at twelve o'clock exactly, a small voice comes from the room next door."
+  },
+  {
+   "n": 131,
+   "sec": 13,
+   "who": "JUNO",
+   "text": "[whispers] Um... why did everything stop?",
+   "plain": "Um... why did everything stop?"
+  }
+ ],
+ "units": [
+  {
+   "id": "00",
+   "who": "NAR",
+   "sec": 1,
+   "beats": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "prompt": "[excited] A hospital. One minute before midnight. You have been alive for exactly four minutes. Your mum is crying happy tears. The nurse is yawning. Everything is completely normal. Then the clock reaches twelve. [whispers] And the nurse... stops. Right in the middle of her yawn. Your mum's tear hangs in the air, halfway down her cheek. In the whole world, only one thing is still moving. A very small, very confused baby. For one full hour, you kick, you drool, and you stare at a frozen nurse. Then the clock goes tick, and everybody carries on as if nothing happened. Nobody notices a thing. Except that you are now one hour older than you should be. And this is going to happen again. Every. Single. Night. [excited] What if the whole world froze for one hour every night... but not you?"
+  },
+  {
+   "id": "01",
+   "who": "NAR",
+   "sec": 2,
+   "beats": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "prompt": "You are eight months old, and you already have a secret advantage. While the whole house is a statue, you practise. Night one, you roll over. Night twenty, you crawl all the way to the fridge. Night sixty, you stand up, grab the table, and fall on your bottom three hundred times. Nobody sees a single fall. So one morning, in front of your mum, you simply stand up and walk into the kitchen."
+  },
+  {
+   "id": "02",
+   "who": "MUM",
+   "sec": 2,
+   "beats": [
+    18
+   ],
+   "prompt": "[excited] He's walking! Oh my goodness, he is actually walking!"
+  },
+  {
+   "id": "03",
+   "who": "NAR",
+   "sec": 2,
+   "beats": [
+    19,
+    20
+   ],
+   "prompt": "She films it. She sends it to every person she has ever met. [laughs] And honestly? You looked a little bit smug."
+  },
+  {
+   "id": "04",
+   "who": "NAR",
+   "sec": 3,
+   "beats": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "prompt": "By four, you know the frozen hour better than your own bedroom. The rules are simple. Anything you touch starts moving. Let go, and it stops, right where it is. Which means you can build a tower of spoons in the middle of the air. You can also take one biscuit from every packet in the house, and put every packet back exactly. This is the great biscuit crime of your childhood. Nobody is ever arrested. Then your little sister is born. Her name is Juno. At midnight, you gently poke her tiny nose. She does not move. Even Juno belongs to the statue world. You are still completely alone."
+  },
+  {
+   "id": "05",
+   "who": "NAR",
+   "sec": 4,
+   "beats": [
+    29,
+    30,
+    31,
+    32,
+    33
+   ],
+   "prompt": "Age six. Your mum works two jobs now. Early at the bakery, late at the laundry. Most nights she falls asleep on the sofa with her shoes still on. So at midnight, you take them off for her. That takes four minutes. You have fifty six left. You learn to tie laces. Then knots. Then sailor knots. Then you accidentally tie the neighbour's gate shut."
+  },
+  {
+   "id": "06",
+   "who": "BRAM",
+   "sec": 4,
+   "beats": [
+    34
+   ],
+   "prompt": "[angry] Who on earth tied my gate?!"
+  },
+  {
+   "id": "07",
+   "who": "NAR",
+   "sec": 4,
+   "beats": [
+    35
+   ],
+   "prompt": "That is Mister Bramble. He lives next door, he hates noise, and he never forgets anything. Remember him."
+  },
+  {
+   "id": "08",
+   "who": "NAR",
+   "sec": 5,
+   "beats": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ],
+   "prompt": "Age eight, you discover the school music room. One hour a night. Three hundred and sixty five nights a year. That is fifteen extra days, every single year, with nothing to do but practise. At first, the piano sounds like a cat falling down the stairs. Six months later, it sounds like music. So at the school concert, you sit down, you crack your fingers, and you play. Your teacher, Miss Reed, forgets to breathe."
+  },
+  {
+   "id": "09",
+   "who": "JUNO",
+   "sec": 5,
+   "beats": [
+    43
+   ],
+   "prompt": "[excited] That's my brother! That is MY brother!"
+  },
+  {
+   "id": "10",
+   "who": "NAR",
+   "sec": 5,
+   "beats": [
+    44
+   ],
+   "prompt": "[whispers] Psst. You. Yes, you, watching this. Check the clock on your screen. Still moving? Lucky you."
+  },
+  {
+   "id": "11",
+   "who": "NAR",
+   "sec": 6,
+   "beats": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "prompt": "At ten, you have had more than two whole months of secret time. You can juggle five oranges, draw a horse that actually looks like a horse, and do maths for fun. Your classmate Dex finds all of this extremely suspicious. Dex studies for hours. You study once, at midnight, for as long as you like. He asks how you do it. You tell him you just sleep really well. It is the biggest lie you have ever told."
+  },
+  {
+   "id": "12",
+   "who": "NAR",
+   "sec": 7,
+   "beats": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "prompt": "Age twelve. You are bored of being good at things. You want to be useful. At midnight, a flower pot is falling from a balcony, directly above the mayor's head. You climb up and move it, one metre to the left. Old Mrs. Mayfield is about to step into a giant puddle. Not anymore. A kite has been stuck in the old oak since spring. Now it is waiting on its owner's doorstep. Broken fences get mended. Dry gardens get watered. Lost keys turn up on pillows. [excited] And the town starts talking. The evening news calls you the Midnight Angel. The mayor offers a reward to anyone who can find you. Only one man does not believe in angels."
+  },
+  {
+   "id": "13",
+   "who": "BRAM",
+   "sec": 7,
+   "beats": [
+    61
+   ],
+   "prompt": "[grumpy] Angels don't leave muddy footprints."
+  },
+  {
+   "id": "14",
+   "who": "NAR",
+   "sec": 7,
+   "beats": [
+    62,
+    63,
+    64,
+    65,
+    66
+   ],
+   "prompt": "Mister Bramble buys eleven cameras. He puts them in his garden, on his porch, and, for some reason, inside a teapot. At midnight, of course, every single camera freezes too. There is just one problem. One picture shows an empty garden. The very next picture shows you, holding a watering can."
+  },
+  {
+   "id": "15",
+   "who": "BRAM",
+   "sec": 7,
+   "beats": [
+    67
+   ],
+   "prompt": "[whispers] Got you."
+  },
+  {
+   "id": "16",
+   "who": "NAR",
+   "sec": 8,
+   "beats": [
+    68,
+    69,
+    70,
+    71
+   ],
+   "prompt": "Next morning, Mister Bramble is waiting at your door with the photo. You could run. You could lie. Instead, you wait. At midnight, you walk into his house, swap the photo for a picture of a very large hedgehog, and go home. That afternoon, Mister Bramble proudly shows the whole town his proof."
+  },
+  {
+   "id": "17",
+   "who": "BRAM",
+   "sec": 8,
+   "beats": [
+    72
+   ],
+   "prompt": "[excited] Behold! The Midnight Angel!"
+  },
+  {
+   "id": "18",
+   "who": "NAR",
+   "sec": 8,
+   "beats": [
+    73,
+    74
+   ],
+   "prompt": "It is a hedgehog. It is a magnificent hedgehog. Nobody looks at him the same way again. You laugh for a week. He does not laugh at all."
+  },
+  {
+   "id": "19",
+   "who": "NAR",
+   "sec": 9,
+   "beats": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81
+   ],
+   "prompt": "By fourteen, you use the hour for one thing only. Winning. Chess champion. Spelling champion. Winner of the village race, which you have been running every night since January. There is a trophy shelf. Then a second trophy shelf. Then somebody gives you a trophy for your shelves. Everybody claps. Your mum claps loudest, even though she came straight from a night shift. And slowly, you notice that real days feel... slow. Why chat at dinner, when you can finish homework at midnight? Why listen to Juno's story about a snail, when she takes nine whole minutes to even reach the snail?"
+  },
+  {
+   "id": "20",
+   "who": "JUNO",
+   "sec": 9,
+   "beats": [
+    82
+   ],
+   "prompt": "[annoyed] Are you even listening to me?"
+  },
+  {
+   "id": "21",
+   "who": "NAR",
+   "sec": 9,
+   "beats": [
+    83,
+    84,
+    85,
+    86,
+    87
+   ],
+   "prompt": "You say yes. You are not. For her tenth birthday, Juno asks for just one thing. To build a kite with you, on Saturday. So you build it for her at midnight, alone. It is perfect. It even has a ribbon tail. Saturday morning, she finds it on her bed. She looks at it for a very long time."
+  },
+  {
+   "id": "22",
+   "who": "JUNO",
+   "sec": 9,
+   "beats": [
+    88
+   ],
+   "prompt": "[sad] But... I wanted to make it with you."
+  },
+  {
+   "id": "23",
+   "who": "NAR",
+   "sec": 9,
+   "beats": [
+    89
+   ],
+   "prompt": "[sighs] That one, you cannot fix at midnight. Because at midnight, she cannot hear you."
+  },
+  {
+   "id": "24",
+   "who": "NAR",
+   "sec": 10,
+   "beats": [
+    90,
+    91,
+    92,
+    93
+   ],
+   "prompt": "You start to feel it. Everyone else has lived fifteen years. You have lived fifteen years, plus two hundred and twenty eight extra days, completely alone. Two hundred and twenty eight days of silence. Frozen rain. Frozen dogs. Frozen faces that never smile back. One evening, your mum looks at you across the table."
+  },
+  {
+   "id": "25",
+   "who": "MUM",
+   "sec": 10,
+   "beats": [
+    94
+   ],
+   "prompt": "[softly] Where did my little boy go?"
+  },
+  {
+   "id": "26",
+   "who": "NAR",
+   "sec": 10,
+   "beats": [
+    95
+   ],
+   "prompt": "That night, you do not practise anything at all."
+  },
+  {
+   "id": "27",
+   "who": "NAR",
+   "sec": 11,
+   "beats": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+   ],
+   "prompt": "At midnight, you climb the old clock tower in the middle of the village. Nobody has been up here in years. Except that somebody has. There is a chair. A cold cup of tea. And a notebook, covered in dust. The first page says: If you are reading this, the hour found you too. The woman who wrote it kept the hour for forty one years. She learned eleven languages. She painted six hundred paintings. She won every game of chess she ever played. And on the very last page, in very small writing, she wrote: [softly] I cannot remember my daughter's sixth birthday. I was too busy getting good. Under it, there is a drawing of the great clock, and one more line. To give the hour away, stand behind the hands, say a name, and turn the minute hand back, once. And you have exactly one hour to decide who gets it. Convenient. Mister Bramble? He would only use it to hunt hedgehogs. The mayor? Absolutely not. Dex? Dex would finally finish his homework. Tempting. Then you think about the sofa. The shoes. The two jobs. Somebody who has not had one quiet hour to herself in ten years. You put both hands on the great minute hand, which is taller than you are, and you push. [softly] And you say: Mum."
+  },
+  {
+   "id": "28",
+   "who": "NAR",
+   "sec": 12,
+   "beats": [
+    114,
+    115,
+    116,
+    117,
+    118
+   ],
+   "prompt": "The next night, the clock strikes twelve, and you do not notice. Because for the first time in your entire life, you are asleep. In the morning, something smells strange. It smells like pancakes. Your mum is in the kitchen. She is humming. Humming! On the table there is a painting, still wet. You did not even know she could paint."
+  },
+  {
+   "id": "29",
+   "who": "MUM",
+   "sec": 12,
+   "beats": [
+    119
+   ],
+   "prompt": "[happy] I had the strangest dream. Everything stopped. And I had one whole hour, just for me."
+  },
+  {
+   "id": "30",
+   "who": "NAR",
+   "sec": 12,
+   "beats": [
+    120,
+    121,
+    122,
+    123
+   ],
+   "prompt": "She looks ten years younger. You sit down. Nothing is frozen. Nothing is perfect. The pancakes are a little bit burnt. And Juno starts her story about the snail. It takes eleven minutes. You listen to every single one."
+  },
+  {
+   "id": "31",
+   "who": "JUNO",
+   "sec": 12,
+   "beats": [
+    124
+   ],
+   "prompt": "[curious] So... Saturday. Kite?"
+  },
+  {
+   "id": "32",
+   "who": "NAR",
+   "sec": 12,
+   "beats": [
+    125,
+    126,
+    127,
+    128,
+    129
+   ],
+   "prompt": "Saturday. Kite. All day. Badly, and together. The string tangles. The tail falls off. It flies for exactly nine seconds. [happy] And it is the best thing you have ever made. Turns out, the extra hour was never the one at midnight. It was any hour you actually spent with them."
+  },
+  {
+   "id": "33",
+   "who": "NAR",
+   "sec": 13,
+   "beats": [
+    130
+   ],
+   "prompt": "[whispers] That night, at twelve o'clock exactly, a small voice comes from the room next door."
+  },
+  {
+   "id": "34",
+   "who": "JUNO",
+   "sec": 13,
+   "beats": [
+    131
+   ],
+   "prompt": "[whispers] Um... why did everything stop?"
+  }
+ ]
+}
